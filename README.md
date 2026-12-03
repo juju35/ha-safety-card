@@ -1,5 +1,6 @@
 # ha-safety-card
 
+<!-- ha-marketplace:exclude-start -->
 [![Marketplace](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![HACS Validation](https://github.com/juju35/ha-safety-card/actions/workflows/hacs.yml/badge.svg)](https://github.com/juju35/ha-safety-card/actions/workflows/hacs.yml)
 [![Validate](https://github.com/juju35/ha-safety-card/actions/workflows/validate.yml/badge.svg)](https://github.com/juju35/ha-safety-card/actions/workflows/validate.yml)
@@ -7,6 +8,7 @@
 [![Release](https://img.shields.io/github/v/release/juju35/ha-safety-card)](https://github.com/juju35/ha-safety-card/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/juju35/ha-safety-card/blob/main/LICENSE)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/julienstep9)
+<!-- ha-marketplace:exclude-end -->
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-safety-card/main/images/icon.svg" alt="Safety Cards" width="120"></p>
 
@@ -100,6 +102,7 @@ The battery, end-of-life, fault, CO level, test and silence entities are only sh
 
 An integration missing from this list works too as soon as its detector is a smoke, CO or gas binary sensor; open an issue with its entities if a maintenance sensor is not picked up.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Via the Marketplace (recommended)
@@ -125,6 +128,7 @@ The Marketplace registers the dashboard resource for you: `/local/community/ha-s
    - URL: `/local/ha-safety-card.js`
    - Type: **JavaScript Module**
 4. Clear your browser cache and refresh
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 

@@ -193,7 +193,9 @@ export class RcCard extends HTMLElement {
   _areaOf(id) {
     const e = this._hass.entities?.[id];
     if (!e) return undefined;
-    return e.area_id ?? this._hass.devices?.[e.device_id]?.area_id;
+    const dev = this._hass.devices?.[e.device_id];
+    // A child device (an outlet, a channel, Home Assistant 2026.12) without an area of its own: its parent's
+    return e.area_id ?? dev?.area_id ?? this._hass.devices?.[dev?.parent_device_id]?.area_id;
   }
 
   _areaName() {

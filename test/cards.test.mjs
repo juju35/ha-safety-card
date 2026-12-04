@@ -62,6 +62,28 @@ test("water leak: a moisture detector is an alarm kind, in alarm when wet", () =
   assert.equal(ok.icon, "mdi:water-check");
 });
 
+test("heat: a heat detector is an alarm kind, ranked right after smoke, with its own scene (#34)", () => {
+  const h = makeHass();
+  h.devices.d_heat = { area_id: "kitchen", name: "Hood heat" };
+  h.entities["binary_sensor.kitchen_hood_heat"] = { device_id: "d_heat" };
+  h.states["binary_sensor.kitchen_hood_heat"] = st("binary_sensor.kitchen_hood_heat", "on", { device_class: "heat", friendly_name: "Hood heat" }, new Date().toISOString());
+  const card = make("safety-card", {}, h);
+  const d = card._items.find((i) => i.id === "binary_sensor.kitchen_hood_heat");
+  assert.ok(d, "heat detector discovered");
+  assert.equal(d.level, "alert");
+  assert.equal(d.state, "Heat detected · just now");
+  assert.equal(d.icon, "mdi:fire-alert");
+  assert.match(html(card), /sc-haze heat/, "the heat scene");
+  // Listed explicitly, it is kept too.
+  const listed = make("safety-card", { entities: [{ entity: "binary_sensor.kitchen_hood_heat", name: "Hood heat" }] }, h);
+  assert.ok(listed._items.some((i) => i.id === "binary_sensor.kitchen_hood_heat"));
+  // Quiet, it shows its own kind and icon.
+  h.states["binary_sensor.kitchen_hood_heat"] = st("binary_sensor.kitchen_hood_heat", "off", { device_class: "heat", friendly_name: "Hood heat" });
+  const ok = make("safety-card", {}, h)._items.find((i) => i.id === "binary_sensor.kitchen_hood_heat");
+  assert.equal(ok.state, "Heat · OK");
+  assert.equal(ok.icon, "mdi:thermometer-high");
+});
+
 test("maintenance: battery under the threshold, end of life, CO level, test and silence buttons", () => {
   const card = make("safety-card", {});
   const by = (area) => card._items.find((i) => i.area === area);

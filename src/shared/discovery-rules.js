@@ -1,14 +1,15 @@
 // ── Discovery rules ──────────────────────────────────────────────────────────
-export const RC_OPENING_CLASSES = ["moisture", "smoke", "carbon_monoxide", "gas", "door", "window", "opening", "garage_door"];
+export const RC_OPENING_CLASSES = ["moisture", "smoke", "heat", "carbon_monoxide", "gas", "door", "window", "opening", "garage_door"];
 // Safety sensors: an active state is an alarm, not an opening. Most serious first: it names the room's status.
 export const RC_ALERT_KINDS = {
   smoke: { dc: "smoke", on: "mdi:smoke-detector-alert", off: "mdi:smoke-detector" },
+  heat: { dc: "heat", on: "mdi:fire-alert", off: "mdi:thermometer-high" },
   co: { dc: "carbon_monoxide", on: "mdi:molecule-co", off: "mdi:molecule-co" },
   gas: { dc: "gas", on: "mdi:gas-cylinder", off: "mdi:gas-cylinder" },
   leak: { dc: "moisture", on: "mdi:water-alert", off: "mdi:water-check" },
 };
 export const RC_ALERT_ORDER = Object.keys(RC_ALERT_KINDS);
-// Alert kind of a device class (`leak`, `smoke`, `co`, `gas`), or undefined for any other class.
+// Alert kind of a device class (`leak`, `smoke`, `heat`, `co`, `gas`), or undefined for any other class.
 export const rcAlertKind = (dc) => RC_ALERT_ORDER.find((k) => RC_ALERT_KINDS[k].dc === dc);
 // The most serious alert kind among `kinds`, `leak` when none is known.
 export const rcTopAlert = (kinds) => RC_ALERT_ORDER.find((k) => kinds.includes(k)) || "leak";

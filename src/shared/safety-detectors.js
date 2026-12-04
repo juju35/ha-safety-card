@@ -1,18 +1,19 @@
 // ── Safety detectors ─────────────────────────────────────────────────────────
-// A detector is a device with one or more alarm binary sensors (smoke, carbon monoxide, gas, water leak); an alarm sensor
+// A detector is a device with one or more alarm binary sensors (smoke, heat, carbon monoxide, gas, water leak); an alarm
+// sensor
 // with no device is a detector of its own. What else the device exposes is read from its other entities: battery (a level,
 // or a "battery low" binary sensor), problem sensors (end of life, fault), a carbon monoxide level, test and silence buttons.
 import { rcAlertKind, rcPerRegistry } from "./discovery-rules.js";
 import { rcUnavailable } from "./helpers.js";
 
-export const SC_KINDS = ["smoke", "co", "gas", "leak"];
-export const SC_KIND_ICONS = { smoke: "mdi:smoke-detector-variant", co: "mdi:molecule-co", gas: "mdi:gas-burner", leak: "mdi:water-check" };
+export const SC_KINDS = ["smoke", "heat", "co", "gas", "leak"];
+export const SC_KIND_ICONS = { smoke: "mdi:smoke-detector-variant", heat: "mdi:thermometer-high", co: "mdi:molecule-co", gas: "mdi:gas-burner", leak: "mdi:water-check" };
 // A problem sensor that says the detector reached its end of life (else it is a fault).
 export const SC_EOL = /end.?of.?life|fin.?de.?vie|replace|remplac|expir|lifetime|dur[ée]e.?de.?vie|lebensdauer/i;
 export const SC_SILENCE = /silence|hush|mute|sourdine|stumm/i;
 export const SC_TEST = /(^|[\s_.-])(self.?)?test/i;
 
-// Alarm kind of an entity (`smoke`, `co`, `gas`, `leak`), undefined for anything else (configuration and diagnostic ones too).
+// Alarm kind of an entity (`smoke`, `heat`, `co`, `gas`, `leak`), undefined for anything else (configuration and diagnostic ones too).
 export const scAlarmKind = (hass, id) => {
   if (!id.startsWith("binary_sensor.") || hass.entities?.[id]?.entity_category) return undefined;
   const kind = rcAlertKind(hass.states[id]?.attributes.device_class);

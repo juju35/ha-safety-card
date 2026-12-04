@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.0 - 2026-12-05
+
+### Features
+- Heat detectors: binary sensors with the `heat` device class (kitchen heat alarms such as the X-Sense XH02-M) are now detectors of their own in the three cards — discovered, kept when listed under `entities`, ranked right after smoke for the banner and the alert order, with their battery, end of life, fault, test and silence read from the device like the others. The illustrated header gets a heat scene: the ceiling detector in red, the air shimmering orange and heat waves rising (#34).
+
 ## 1.5.5 - 2026-12-03
 
 ### Fixes

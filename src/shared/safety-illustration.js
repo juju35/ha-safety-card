@@ -3,7 +3,7 @@
 // The header's picture: a hallway (wall, ceiling, two doors) at the right of a 90 px banner, on a 10 px parquet strip
 // that runs under the whole banner. The 200 × 80 scene sits on the strip at 1:1, its floor at y 80; the left of the
 // banner is the wall alone, under the title. The detectors are drawn big and change with the state of the home:
-// all clear (green light), smoke (cloud, red light, alarm rings), CO (boiler, CO detector, amber air), gas (cooker, gas
+// all clear (green light), smoke (cloud, red light, alarm rings), heat (orange shimmer under the ceiling detector), CO (boiler, CO detector, amber air), gas (cooker, gas
 // detector, fumes), water leak (pipe, drips, puddle, floor sensor), battery low or another maintenance need (amber
 // light, a bubble). Only the kinds of detector the card shows are drawn: a home with a single leak sensor gets the
 // pipe and the floor sensor, no ceiling smoke detector. Its colours come from classes, so that night only switches a
@@ -36,9 +36,10 @@ export let scUidNext = 0;
 export const scLedCls = (s, kind, warn) => (s === "battery" || s === "check" ? (kind === warn ? "sc-led sc-blink" : "sc-led ok") : "sc-led");
 
 // The ceiling smoke detector, 73 px wide, its light coloured by the scene (--led).
+// It stands for the heat alarms too (mounted on the ceiling as well): red with its rings on a heat alarm.
 export const scCeilingDetector = (s, uid, warn) => {
-  const alarm = s === "smoke";
-  const led = alarm ? "sc-led sc-blink" : scLedCls(s, "smoke", warn);
+  const alarm = s === "smoke" || s === "heat";
+  const led = alarm ? "sc-led sc-blink" : scLedCls(s, warn === "heat" ? "heat" : "smoke", warn);
   const ring = (d) => `<circle class="sc-ping${d}" cx="0" cy="5.6" r="3" />`;
   return `<g transform="translate(112 6)">
       ${alarm ? `<circle class="sc-glow" cx="0" cy="10" r="38" fill="url(#sc-glow-${uid})"/>` : ""}
@@ -67,6 +68,12 @@ export const scSmoke = () =>
   ]
     .map(([x, y, r], i) => `<circle class="sc-puff p${i % 3}" cx="${x}" cy="${y}" r="${r}"/>`)
     .join("")}</g>`;
+
+// Heat: the air shimmering under the ceiling detector, tinted orange, heat waves rising.
+export const scHeat = (uid) => `<rect class="sc-haze heat" x="0" y="6" width="200" height="74" mask="url(#sc-fade-${uid})"/>
+    <g class="sc-heat">${[92, 112, 132]
+      .map((x, i) => `<path class="sc-wave w${i}" d="M${x} 72q-5 -6 0 -12t0 -12t0 -12"/>`)
+      .join("")}</g>`;
 
 // CO: the boiler on the wall, the CO detector beside it, the air tinted amber.
 export const scCo = (uid) => `<rect class="sc-haze co" x="0" y="6" width="200" height="74" mask="url(#sc-fade-${uid})"/>
@@ -162,7 +169,7 @@ export const scBubble = (s, at) => `<g transform="translate(${at.x} ${at.y})">
       }</g>
     </g>`;
 
-export const SC_SCENE_PARTS = { smoke: scSmoke, co: scCo, gas: scGas, leak: scLeak };
+export const SC_SCENE_PARTS = { smoke: scSmoke, heat: scHeat, co: scCo, gas: scGas, leak: scLeak };
 
 // The whole picture for a scene state, with the kinds of detector shown and the kind of the one needing a look. `uid`
 // keeps each card's gradient apart on a page with several cards. No detector at all: the ceiling one, greyed.
@@ -175,7 +182,7 @@ export const scSceneSvg = (s, uid, kinds = [], warn) => `<svg class="sc-scene" v
     ${scDoor(32)}${scDoor(188)}
     ${SC_SCENE_PARTS[s] ? SC_SCENE_PARTS[s](uid) : scQuiet(s, kinds, warn)}
     ${s === "battery" || s === "check" ? scBubble(s, scBubbleAt(warn)) : ""}
-    ${s === "smoke" || !kinds.length || kinds.includes("smoke") ? scCeilingDetector(s, uid, warn) : ""}
+    ${s === "smoke" || s === "heat" || !kinds.length || kinds.includes("smoke") || kinds.includes("heat") ? scCeilingDetector(s, uid, warn) : ""}
   </svg>`;
 
 // The banner: the scene, the ground strip, the title and the status on the wall at the left.
@@ -185,7 +192,7 @@ export const SC_SCENE_STYLE = `
           background: linear-gradient(var(--ceil) 0 6px, var(--wall) 6px); }
   .hero.night { color: #fff; --wall: #2a2b33; --ceil: #33343e; }
   .hero.sc-battery, .hero.sc-check, .hero.sc-co { --led: #f5b400; }
-  .hero.sc-smoke { --led: #e5484d; }
+  .hero.sc-smoke, .hero.sc-heat { --led: #e5484d; }
   .hero.sc-none { --led: #9aa3ae; }
   .sc-scene { position: absolute; right: 0; bottom: 10px; width: 200px; height: 80px; overflow: visible; }
   .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 10px;
@@ -247,7 +254,10 @@ export const SC_SCENE_STYLE = `
   .sc-puff { fill: #b4b2a9; opacity: .6; animation: sc-drift 4s ease-in-out infinite; }
   .sc-puff.p1 { animation-delay: -1.3s; } .sc-puff.p2 { animation-delay: -2.6s; }
   .night .sc-puff { fill: #6a6f7a; }
-  .sc-haze { opacity: .16; animation: sc-pulse 3s ease-in-out infinite; } .sc-haze.co { fill: #f5b400; } .sc-haze.gas { fill: #9ccc3c; }
+  .sc-haze { opacity: .16; animation: sc-pulse 3s ease-in-out infinite; } .sc-haze.co { fill: #f5b400; } .sc-haze.gas { fill: #9ccc3c; } .sc-haze.heat { fill: #f07a2a; }
+  .sc-wave { fill: none; stroke: #f07a2a; stroke-width: 2.2; stroke-linecap: round; opacity: .7; animation: sc-rise 2.4s ease-in infinite; }
+  .sc-wave.w1 { animation-delay: -.8s; } .sc-wave.w2 { animation-delay: -1.6s; }
+  @keyframes sc-rise { 0% { opacity: 0; transform: translateY(6px); } 40% { opacity: .85; } 100% { opacity: 0; transform: translateY(-14px); } }
   .sc-boiler { fill: #fff; stroke: #c9ced6; } .sc-boiler-win { fill: #2c3034; } .sc-boiler-dial { fill: #e8eef3; stroke: #9aa3ae; stroke-width: .7; }
   .sc-pipe { stroke: #9aa3ae; stroke-width: 2.4; fill: none; }
   .night .sc-boiler { fill: #3d4248; stroke: #5a6068; } .night .sc-boiler-dial { fill: #2c3034; }
@@ -258,7 +268,7 @@ export const SC_SCENE_STYLE = `
   .sc-gas-ic { fill: #e5484d; } .sc-gas-ic.calm { fill: #9aa3ae; } .sc-co.calm { fill: #9aa3ae; }
   .sc-cooker { fill: #f4f5f7; stroke: #c9ced6; } .sc-hob { fill: #5d6570; } .sc-oven { fill: #2c3034; } .sc-knob2 { fill: #9aa3ae; }
   .night .sc-cooker { fill: #3d4248; stroke: #5a6068; }
-  .sc-fume { fill: none; stroke: #8fb83a; stroke-width: 1.6; stroke-linecap: round; opacity: 0; animation: sc-rise 2.4s ease-out infinite; }
+  .sc-fume { fill: none; stroke: #8fb83a; stroke-width: 1.6; stroke-linecap: round; opacity: .7; animation: sc-rise 2.4s ease-out infinite; }
   .sc-fume.f1 { animation-delay: -.8s; } .sc-fume.f2 { animation-delay: -1.6s; }
   .sc-wpipe { fill: none; stroke: #9aa3ae; stroke-width: 4; } .sc-wjoint { fill: #7d8894; }
   .sc-drip { fill: #4fb3e8; animation: sc-drip 1.6s ease-in infinite; } .sc-drip.d2 { animation-delay: -.8s; }

@@ -18,11 +18,13 @@ const DETECTORS = [
   ["d_kids", "kids", ["smoke"], 88, { test: true }],
   ["d_garage", "garage", ["co"], 64, { ppm: 2 }],
   ["d_bath", "bathroom", ["leak"], 76, {}],
+  // A heat alarm over the cooker, in the "heat" scene only (the other captures keep their seven detectors).
+  ["d_kheat", "kitchen", ["heat"], 90, { only: "heat", name: "Kitchen heat alarm" }],
 ];
-const DC = { smoke: "smoke", co: "carbon_monoxide", gas: "gas", leak: "moisture" };
+const DC = { smoke: "smoke", heat: "heat", co: "carbon_monoxide", gas: "gas", leak: "moisture" };
 
 // `scene`: "maintenance" (a low battery, an end of life), "clear" (nothing to do), "alarm" (smoke in the kitchen, the
-// living room sounding too), "leak" (water in the bathroom).
+// living room sounding too), "leak" (water in the bathroom), "heat" (the kitchen's heat alarm).
 export const setup = (s) => {
   const states = {};
   const entities = {};
@@ -32,14 +34,16 @@ export const setup = (s) => {
     entities[id] = { entity_id: id, device_id: device };
   };
   for (const [device, area, kinds, battery, x] of DETECTORS) {
-    devices[device] = { area_id: area, name: `${AREAS[area]} detector` };
+    if (x.only && x.only !== s.scene) continue;
+    devices[device] = { area_id: area, name: x.name || `${AREAS[area]} detector` };
     for (const kind of kinds) {
       const smoke = s.scene === "alarm" && kind === "smoke" && (area === "kitchen" || area === "living");
-      const sounding = smoke || (s.scene === "leak" && kind === "leak");
+      const sounding = smoke || (s.scene === "leak" && kind === "leak") || (s.scene === "heat" && kind === "heat");
       add(`binary_sensor.${area}_${kind}`, device, sounding ? "on" : "off", { device_class: DC[kind], friendly_name: `${AREAS[area]} ${kind}` }, sounding ? ago(area === "living" ? 1 : 2) : ago(600));
     }
     const low = s.scene === "clear" && battery < 20 ? 85 : battery;
-    add(`sensor.${area}_battery`, device, String(low), { device_class: "battery", unit_of_measurement: "%" });
+    const key = x.only ? `${area}_${x.only}` : area;
+    add(`sensor.${key}_battery`, device, String(low), { device_class: "battery", unit_of_measurement: "%" });
     if (x.ppm != null) add(`sensor.${area}_co_level`, device, String(x.ppm), { device_class: "carbon_monoxide", unit_of_measurement: "ppm" });
     if (x.eol) add(`binary_sensor.${area}_end_of_life`, device, s.scene === "clear" ? "off" : "on", { device_class: "problem", friendly_name: "End of life" });
     if (x.test) add(`button.${area}_self_test`, device, "unknown", { friendly_name: `${AREAS[area]} detector Self-test` });

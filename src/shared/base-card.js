@@ -88,7 +88,8 @@ export class RcCard extends HTMLElement {
     if (typeof MutationObserver === "function") new MutationObserver(() => this._fitPill()).observe(root, { childList: true, subtree: true });
     if (typeof ResizeObserver === "function") {
       new ResizeObserver((entries) => {
-        const w = Math.round(entries.at(-1).contentRect.width);
+        // The exact width: a CSS breakpoint crossed by a fraction of a pixel changes the header too.
+        const w = entries.at(-1).contentRect.width;
         if (w === this._fitWidth) return;
         this._fitWidth = w;
         this._fitPill();
@@ -144,7 +145,7 @@ export class RcCard extends HTMLElement {
       const r = t.getBoundingClientRect();
       const box = hero.getBoundingClientRect();
       const floor = hero.querySelector(".ground")?.getBoundingClientRect().top ?? box.bottom;
-      if (r.bottom > floor + 0.5 || r.top < box.top - 0.5 || natural > r.width + 0.5) host.setAttribute("data-dot", "");
+      if (r.bottom > floor + 0.5 || r.top < box.top - 0.5 || natural > r.width + 0.05) host.setAttribute("data-dot", "");
     }
   }
 

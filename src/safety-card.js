@@ -313,14 +313,17 @@ class SafetyCard extends RcCard {
     .bs { font-size: 12px; color: var(--primary-text-color); opacity: .85; overflow-wrap: break-word; }
     .bact, .foot { display: flex; flex-wrap: wrap; gap: 6px; }
     .foot { margin-top: 8px; }
+    /* No filled button (ha-* charter): an outline on a see-through face. Silence (the main action of an alarm) is the
+       danger variant, the armed test the active one: their outline, icon and text in red or amber. */
     .act { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 40px;
-           padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--primary-text-color);
-           border: 1px solid var(--divider-color, rgba(127,127,127,.3)); background: color-mix(in srgb, var(--card-background-color, #fff) 60%, transparent); }
-    .act ha-icon { --mdc-icon-size: 18px; color: var(--c); }
-    .act:hover { background: color-mix(in srgb, var(--c) 12%, transparent); }
+           padding: 0 12px; border-radius: 18px; font-size: 13px; font-weight: 500; color: var(--primary-text-color);
+           border: 1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent); background: transparent; }
+    .act ha-icon { --mdc-icon-size: 18px; color: var(--secondary-text-color); }
+    .act:hover { background: color-mix(in srgb, var(--c) 8%, transparent); border-color: color-mix(in srgb, var(--c) 40%, transparent); }
     .act:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
-    .act-silence { color: color-mix(in srgb, var(--rc-alert) 50%, var(--primary-text-color, #212121)); border-color: color-mix(in srgb, var(--rc-alert) 45%, transparent); }
-    .act-test.armed { color: color-mix(in srgb, var(--rc-warn) 50%, var(--primary-text-color, #212121)); border-color: color-mix(in srgb, var(--rc-warn) 55%, transparent); }
+    .act-silence { color: color-mix(in srgb, var(--rc-alert) 40%, var(--primary-text-color, #212121)); border-color: color-mix(in srgb, var(--rc-alert) 60%, transparent); }
+    .act-silence ha-icon { color: var(--rc-alert); }
+    .act-test.armed { color: color-mix(in srgb, var(--rc-warn) 40%, var(--primary-text-color, #212121)); border-color: color-mix(in srgb, var(--rc-warn) 60%, transparent); }
     .act-test.armed ha-icon { color: var(--rc-warn); }
     .no-blink .tile.alert .ic, .no-blink .big, .no-blink.lvl-alert .badge { animation: none; }
     @media (prefers-reduced-motion: reduce) { .tile.alert .ic, .big { animation: none; } }

@@ -197,6 +197,35 @@ test("overview: exclude_areas and a room override", () => {
   assert.equal(ov._rooms.find((x) => x.id === "hallway").name, "Entrance");
 });
 
+test("editors: schema and labels set again once the language's translations are in", () => {
+  // Until its file has loaded, a language reads the English texts (scripts/i18n-split.mjs).
+  const tables = [sc.SC_I18N, sc.RC_I18N];
+  const saved = tables.map((t) => ({ ...t.fr }));
+  for (const t of tables) for (const k of Object.keys(t.fr)) t.fr[k] = t.en[k];
+  try {
+    const ed = new (sc.customElements.get("safety-card-editor"))();
+    ed.appendChild = () => {};
+    const config = { type: "custom:safety-card", language: "fr" };
+    ed.setConfig(config);
+    ed.hass = makeHass();
+    const form = ed._form;
+    const [schema, label] = [form.schema, form.computeLabel];
+    assert.equal(label({ name: "show_title" }), sc.RC_I18N.en.ed_show_title);
+    tables.forEach((t, i) => {
+      Object.assign(t.fr, saved[i]);
+    });
+    // The redraw the translations loader asks for once the file is in: the same config object.
+    ed.setConfig(config);
+    assert.notEqual(form.schema, schema);
+    assert.notEqual(form.computeLabel, label);
+    assert.equal(form.computeLabel({ name: "show_title" }), saved[1].ed_show_title);
+  } finally {
+    tables.forEach((t, i) => {
+      Object.assign(t.fr, saved[i]);
+    });
+  }
+});
+
 test("editors: defaults stay out of the YAML", () => {
   const ed = new (sc.customElements.get("safety-card-editor"))();
   ed.appendChild = () => {};

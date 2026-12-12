@@ -178,9 +178,17 @@ export const rcEditor = ({ card, helpers, schema, autos = {} }) => {
         for (const [k, auto] of Object.entries(autos)) data[k] ??= auto(h, this._config);
         return data;
       });
-      this._form.schema = rcMemo(memo, "schema", [lang, this._config, h.entities, h.devices, h.areas], () =>
+      // The schema carries translated labels: it is built again once the language's translations are in (a first
+      // render in English while they loaded), with new label functions so that the field names are translated too.
+      const loaded = rcT(i18n, lang, "ed_show_title");
+      const built = rcMemo(memo, "schema", [lang, loaded, this._config, h.entities, h.devices, h.areas], () =>
         schema(lang, h, this._config),
       );
+      if (built !== this._form.schema) {
+        this._form.computeLabel = (s) => rcT(i18n, this._lang, `ed_${s.name}`);
+        this._form.computeHelper = (s) => (helpers.includes(s.name) ? rcT(i18n, this._lang, `ed_${s.name}_helper`) : undefined);
+        this._form.schema = built;
+      }
     }
   };
 };

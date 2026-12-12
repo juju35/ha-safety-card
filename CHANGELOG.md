@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.3 - 2026-12-12
+
+### Fixes
+- **Several detectors on one gateway** (Ecowitt leak channels, Shelly inputs, alarm panel zones): they no longer merge into one tile in the gateway's room. Two or more alarms of the same kind on one device get a tile each, named after their sensor; a sensor given a room of its own in Home Assistant gets its tile in that room (overview card included); the `name` of an `entities` entry names its tile. A smoke detector's smoke, heat and gas sensors stay one tile (#39).
+
 ## 1.6.2 - 2026-12-12
 
 ### Fixes

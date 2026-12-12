@@ -29,19 +29,34 @@ export const scDeviceEntities = rcPerRegistry((hass) => {
 
 export const scLabel = (hass, id) => `${id} ${hass.states[id]?.attributes.friendly_name || ""}`;
 
-// The detectors of a list of alarm sensors, grouped by device: { key, device, area, alarms: [{ id, kind }] }.
+// The detectors of a list of alarm sensors, grouped by device: { key, device, area, alarms: [{ id, kind }], own }.
+// A gateway carrying several independent detectors (Ecowitt leak channels, Shelly inputs, alarm panel zones) is not one
+// detector: an alarm sensor whose own area differs from its device's, and each of two or more alarms of the same kind
+// on one device, get a tile of their own (`own`: named after the sensor, not the device) (#39). A smoke detector's
+// smoke, heat and battery stay on one tile.
 export const scDetectors = (card, ids) => {
   const h = card._hass;
-  const out = new Map();
+  const groups = new Map();
   for (const id of ids) {
     const kind = scAlarmKind(h, id);
     if (!kind) continue;
     const device = h.entities?.[id]?.device_id;
-    const key = device || id;
-    if (!out.has(key)) out.set(key, { key, device, area: card._areaOf(id), alarms: [] });
-    out.get(key).alarms.push({ id, kind });
+    const area = card._areaOf(id);
+    const deviceArea = device ? h.devices?.[device]?.area_id ?? h.devices?.[h.devices?.[device]?.parent_device_id]?.area_id : undefined;
+    // Its own area, not its device's: a detector of its own in that room
+    const moved = device && h.entities[id].area_id && h.entities[id].area_id !== deviceArea;
+    const key = moved ? `${device}|${id}` : device || id;
+    if (!groups.has(key)) groups.set(key, { key, device, area, alarms: [], own: !!moved });
+    groups.get(key).alarms.push({ id, kind });
   }
-  return [...out.values()];
+  const out = [];
+  for (const d of groups.values()) {
+    const kinds = d.alarms.map((a) => a.kind);
+    if (d.device && !d.own && kinds.length > new Set(kinds).size)
+      for (const a of d.alarms) out.push({ key: `${d.device}|${a.id}`, device: d.device, area: d.area, alarms: [a], own: true });
+    else out.push(d);
+  }
+  return out;
 };
 
 // What a detector reports: its active alarms, whether it can report at all, and its maintenance needs. `threshold` is the
@@ -70,10 +85,17 @@ export const scRead = (hass, d, threshold = 20) => {
   return r;
 };
 
-// The device's name, the alarm sensor's when it has none.
+// The device's name, the alarm sensor's when it has none; a sensor with a tile of its own (`own`): the sensor's name,
+// without its device's ("GW2000A Leak Kitchen" → "Leak Kitchen").
 export const scDeviceName = (hass, d) => {
   const dev = d.device && hass.devices?.[d.device];
-  return dev?.name_by_user || dev?.name || hass.states[d.alarms[0].id]?.attributes.friendly_name || d.alarms[0].id;
+  const devName = dev?.name_by_user || dev?.name;
+  const sensor = hass.states[d.alarms[0].id]?.attributes.friendly_name;
+  if (d.own && sensor) {
+    const rest = devName && sensor.toLowerCase().startsWith(`${devName.toLowerCase()} `) ? sensor.slice(devName.length + 1).trim() : sensor;
+    return rest || sensor;
+  }
+  return devName || sensor || d.alarms[0].id;
 };
 
 // "2 min" since an ISO time, in the card's language.

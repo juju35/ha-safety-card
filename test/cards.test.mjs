@@ -62,6 +62,45 @@ test("water leak: a moisture detector is an alarm kind, in alarm when wet", () =
   assert.equal(ok.icon, "mdi:water-check");
 });
 
+test("a gateway with several leak channels: one tile per channel, by the sensor's room or name (#39)", () => {
+  const leakHass = () => {
+    const h = makeHass();
+    h.areas.garden = { area_id: "garden", name: "Garden" };
+    h.areas.storage = { area_id: "storage", name: "Storage room" };
+    h.devices.gw = { area_id: "garden", name: "GW2000A" };
+    for (const [n, name] of [[1, "GW2000A Leak Kitchen"], [2, "GW2000A Leak Storage"]]) {
+      const id = `binary_sensor.gw2000a_leak_ch${n}`;
+      h.entities[id] = { device_id: "gw" };
+      h.states[id] = st(id, n === 2 ? "on" : "off", { device_class: "moisture", friendly_name: name }, new Date().toISOString());
+    }
+    return h;
+  };
+  const config = { entities: ["binary_sensor.gw2000a_leak_ch1", "binary_sensor.gw2000a_leak_ch2"] };
+  // Two alarms of one kind on one device: two tiles, named after their sensor, the wet one first
+  const two = JSON.parse(JSON.stringify(make("safety-card", config, leakHass())._items.map((i) => [i.id, i.name, i.level])));
+  assert.deepEqual(two, [
+    ["binary_sensor.gw2000a_leak_ch2", "Garden · Leak Storage", "alert"],
+    ["binary_sensor.gw2000a_leak_ch1", "Garden · Leak Kitchen", "ok"],
+  ]);
+  // A sensor given its own room in Home Assistant: its tile goes there
+  const h = leakHass();
+  h.entities["binary_sensor.gw2000a_leak_ch1"].area_id = "kitchen";
+  h.entities["binary_sensor.gw2000a_leak_ch2"].area_id = "storage";
+  const rooms = JSON.parse(JSON.stringify(make("safety-card", config, h)._items.map((i) => [i.id, i.area, i.name])));
+  assert.deepEqual(rooms, [
+    ["binary_sensor.gw2000a_leak_ch2", "storage", "Storage room"],
+    ["binary_sensor.gw2000a_leak_ch1", "kitchen", "Kitchen"],
+  ]);
+  // A name given in `entities` names its tile
+  const named = make("safety-card", { entities: [{ entity: "binary_sensor.gw2000a_leak_ch1", name: "Under the sink" }, "binary_sensor.gw2000a_leak_ch2"] }, leakHass());
+  assert.equal(named._items.find((i) => i.id === "binary_sensor.gw2000a_leak_ch1").name, "Under the sink");
+  // The overview counts each in its room
+  const ov = make("safety-overview-card", {}, h);
+  assert.ok(ov._all.some((r) => r.id === "storage" && r.level === "alert"), "the storage room in alarm");
+  // A smoke detector's smoke and gas stay one tile
+  assert.equal(make("safety-card", {}, h)._items.filter((i) => i.area === "kitchen" && i.kinds.includes("smoke")).length, 1);
+});
+
 test("heat: a heat detector is an alarm kind, ranked right after smoke, with its own scene (#34)", () => {
   const h = makeHass();
   h.devices.d_heat = { area_id: "kitchen", name: "Hood heat" };

@@ -53,7 +53,7 @@ The cards share the look of the other ha-* cards (header with a status pill, com
 
 `custom:safety-card` — The smoke, heat, carbon monoxide, gas and water leak detectors of the whole home, or of one room (`area`).
 
-- **Illustrated header** (`illustration`): an animated hallway on a parquet strip, with the detectors drawn big, that follows the state of the home — all clear (green light), smoke (a cloud, the ceiling detector in red with its alarm rings), heat (the air shimmering orange under the ceiling detector, heat waves rising), carbon monoxide (the boiler, the CO detector, the air tinted amber), gas (the cooker's fumes, the gas detector in red), water leak (a dripping pipe, a spreading puddle, the leak sensor in red), a low battery or another maintenance need (amber light and a bubble). The icon badge is coloured by the status; night with a dark Home Assistant theme, or `illustration_theme: day | night`; `illustration: false` keeps the classic header
+- **Illustrated header** (`illustration`): the foot of a staircase with its boiler and its fire extinguisher, on a parquet strip, with the detectors drawn big and animated, that follows the state of the home — all clear (green light), smoke (a cloud, the ceiling detector in red with its alarm rings), heat (a pan steaming in the kitchen under the heat alarm, the air tinted orange), carbon monoxide (the air tinted amber, the CO detector in alarm), gas (green fumes, the gas detector in red), water leak (a sink dripping, a spreading puddle, the leak sensor in red), a low battery or another maintenance need (amber light and a bubble). The icon badge is coloured by the status; night with a dark Home Assistant theme, or `illustration_theme: day | night`; `illustration: false` keeps the classic header
 
 - **One tile per detector**: a detector is a device, with all its alarm sensors (a smoke + gas detector is one tile, *Smoke + Gas*); an alarm sensor with no device is a detector of its own. A gateway carrying several independent detectors (Ecowitt leak channels, Shelly inputs) gets one tile per sensor: when it has two or more alarms of the same kind, or when a sensor is given a room of its own in Home Assistant (its tile goes to that room)
 - **Alarm first**: the detector sounding goes to the top, in red, with a blinking icon and how long it has been sounding (*Smoke detected · 2 min*); the header pill names the alarm and its room (*Smoke detected · Kitchen*) and the badge pulses
@@ -158,7 +158,7 @@ type: custom:safety-overview-card
 | `title` | string | area name, else *Home safety* | Card title |
 | `show_title` | boolean | `true` | Show the title (the pill and buttons stay in place) |
 | `navigation_path` | string | | A tap on the header opens this dashboard path |
-| `illustration` | boolean | `true` | Both: the animated hallway header; `false` for the classic header |
+| `illustration` | boolean | `true` | Both: the animated staircase header; `false` for the classic header |
 | `illustration_theme` | `auto` \| `day` \| `night` | `auto` | Both: `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night` |
 | `columns` | number | `2` | Tiles per row (1–4); one per row on a narrow card |
 | `layout` | `compact` \| `tiles` | `compact` | `tiles`: large tiles, the size of Home Assistant's Tile card |
@@ -184,7 +184,7 @@ type: custom:safety-overview-card
 | `sort` | `state` \| `name` | `state` | Rooms needing a look first, or by name |
 | `zoom` | boolean | `true` | Only the rooms needing a look, with a detail button showing every room; `false`: every room, always |
 | `hide_when_clear` | boolean | `false` | Hide the card when every detector of the home is fine (no alarm, nothing to check); it shows again on its own at the first alarm or maintenance need |
-| `illustration` | boolean | `true` | The animated hallway in the header, for the state of every detector; `false`: the classic header |
+| `illustration` | boolean | `true` | The animated staircase in the header, for the state of every detector; `false`: the classic header |
 | `illustration_theme` | `auto` \| `day` \| `night` | `auto` | Day or night picture, as on the safety card |
 | `battery_threshold` | number | `20` | Battery level (%) under which a detector needs a look |
 | `exclude_areas` | list | | Rooms to leave out |

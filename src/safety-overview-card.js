@@ -176,7 +176,6 @@ class SafetyOverviewCard extends rcRoomsPanel(RcCard) {
   // status) with the title and the status pill on the wall at its left; under them, the rooms sounding or, without an
   // alarm, the chips counting the maintenance needs. The detail button sits at its top right corner.
   _hero({ level, top, alarms, icon, status, title, chips }) {
-    this._uid ??= ++scUidNext;
     const dets = this._all.flatMap((x) => x.dets);
     const scene = scSceneState({ level, top }, dets);
     const pill = alarms.length ? this._t(top) : status;
@@ -184,7 +183,7 @@ class SafetyOverviewCard extends rcRoomsPanel(RcCard) {
     const sub = alarms.length ? `<div class="sub" title="${rcEsc(rooms)}">${rcEsc(rooms)}</div>` : chips ? `<div class="sub hchips">${chips}</div>` : "";
     return `
       <div class="hero sc-${scene}${this._night() ? " night" : ""}">
-        ${scSceneSvg(scene, this._uid, scKindsOf(dets), dets.find((d) => d.level === "warn")?.kinds[0])}
+        ${scSceneSvg(scene, this._night(), scKindsOf(dets), dets.find((d) => d.level === "warn")?.kinds[0])}
         <div class="ground" aria-hidden="true"></div>
         <div class="head htext">
           <div class="badge" title="${rcEsc(status)}"><ha-icon icon="${rcEsc(icon)}"></ha-icon></div>

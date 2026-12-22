@@ -192,7 +192,6 @@ class SafetyCard extends RcCard {
   _hero(v, items, title) {
     const c = this._config;
     const nav = c.navigation_path;
-    this._uid ??= ++scUidNext;
     const scene = scSceneState(v, items);
     const warn = items.find((i) => i.level === "warn")?.kinds[0];
     // The status pill after the title: the alarm alone, the count to check or all clear; the subtitle names the
@@ -202,7 +201,7 @@ class SafetyCard extends RcCard {
     const sub = [...new Set(named.map((i) => i.name))].join(", ");
     return `
       <div class="hero sc-${scene}${this._night() ? " night" : ""}">
-        ${scSceneSvg(scene, this._uid, scKindsOf(items), warn)}
+        ${scSceneSvg(scene, this._night(), scKindsOf(items), warn)}
         <div class="ground" aria-hidden="true"></div>
         <div class="head htext${nav ? " nav" : ""}"${nav ? ' role="link" tabindex="0"' : ""}>
           <div class="badge" title="${rcEsc(v.status)}"><ha-icon icon="${rcEsc(v.icon)}"></ha-icon></div>

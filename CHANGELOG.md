@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.7.0 - 2026-12-22
+
+### Features
+- The illustrated header is redrawn, day and night: the foot of a staircase with a fire extinguisher and a boiler, the detectors on the ceiling, on the wall and on the floor.
+- Each state keeps its animation: smoke around the red ceiling detector, a pan steaming under the heat alarm, amber air for carbon monoxide, green fumes for gas, a sink dripping into a puddle, a bubble beside the detector needing a look. A home with smoke and heat alarms now shows both.
+- The picture fades in right of the text, whatever the length of the title and the width of the card.
+
 ## 1.6.3 - 2026-12-12
 
 ### Fixes

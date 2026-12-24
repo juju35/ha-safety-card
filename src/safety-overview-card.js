@@ -172,7 +172,7 @@ class SafetyOverviewCard extends rcRoomsPanel(RcCard) {
     return this._illustrated() ? scIsNight(this._hass, this._config) : null;
   }
 
-  // The safety card's banner for the whole home: the hallway for the state of every detector, the icon (coloured by the
+  // The safety card's banner for the whole home: the detectors for the state of every detector, the icon (coloured by the
   // status) with the title and the status pill on the wall at its left; under them, the rooms sounding or, without an
   // alarm, the chips counting the maintenance needs. The detail button sits at its top right corner.
   _hero({ level, top, alarms, icon, status, title, chips }) {
@@ -184,7 +184,6 @@ class SafetyOverviewCard extends rcRoomsPanel(RcCard) {
     return `
       <div class="hero sc-${scene}${this._night() ? " night" : ""}">
         ${scSceneSvg(scene, this._night(), scKindsOf(dets), dets.find((d) => d.level === "warn")?.kinds[0])}
-        <div class="ground" aria-hidden="true"></div>
         <div class="head htext">
           <div class="badge" title="${rcEsc(status)}"><ha-icon icon="${rcEsc(icon)}"></ha-icon></div>
           <div class="titles">

@@ -187,7 +187,7 @@ class SafetyCard extends RcCard {
     return this._illustrated() ? scIsNight(this._hass, this._config) : null;
   }
 
-  // The banner: the hallway for the state of the home, the icon (coloured by the status) with the title and the status
+  // The banner: the detectors for the state of the home, the icon (coloured by the status) with the title and the status
   // on the wall at its left. Its `.head` is the navigation target, like the classic header.
   _hero(v, items, title) {
     const c = this._config;
@@ -202,7 +202,6 @@ class SafetyCard extends RcCard {
     return `
       <div class="hero sc-${scene}${this._night() ? " night" : ""}">
         ${scSceneSvg(scene, this._night(), scKindsOf(items), warn)}
-        <div class="ground" aria-hidden="true"></div>
         <div class="head htext${nav ? " nav" : ""}"${nav ? ' role="link" tabindex="0"' : ""}>
           <div class="badge" title="${rcEsc(v.status)}"><ha-icon icon="${rcEsc(v.icon)}"></ha-icon></div>
           <div class="titles">

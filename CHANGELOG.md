@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.8.0 - 2026-12-24
+
+### Features
+
+- The header puts the detectors first: drawn big, in full colour and in front of a quiet wall, instead of small ones
+  around a staircase. Only the kinds of detector the card shows are drawn, and in alarm the one sounding takes the front
+  of the picture with what it detects (smoke, flames, carbon monoxide, gas, water).
+- A detector to look at is drawn in amber with its reason next to it: its battery, or the check it needs.
+
+### Fixes
+
+- The picture fades where the text begins, so that a long title or status stays readable over it.
+
 ## 1.7.0 - 2026-12-22
 
 ### Features

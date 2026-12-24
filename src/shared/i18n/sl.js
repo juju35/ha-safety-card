@@ -101,7 +101,7 @@ export default {
     ed_room_type: "Vrsta prostora",
     ed_room_type_helper: "Barva sten, pohištvo in tla slike; samodejno: po imenu ali ikoni območja",
     room_auto: "Samodejno",
-    room_none: "Brez (samo tema kartice)",
+    room_none: "Nevtralno",
     room_living: "Dnevna soba",
     room_bedroom: "Spalnica",
     room_kids: "Otroška soba",
@@ -125,5 +125,8 @@ export default {
     room_cellar: "Klet",
     room_attic: "Podstrešje",
     room_veranda: "Zimski vrt",
+    room_terrace: "Terasa",
+    room_garden: "Vrt",
+    room_pool: "Bazen",
   },
 };

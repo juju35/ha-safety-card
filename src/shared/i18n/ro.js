@@ -101,7 +101,7 @@ export default {
     ed_room_type: "Tipul camerei",
     ed_room_type_helper: "Culoarea pereților, mobilierul și podeaua imaginii; automat: după numele sau pictograma zonei",
     room_auto: "Automat",
-    room_none: "Niciunul (doar tema cardului)",
+    room_none: "Neutru",
     room_living: "Sufragerie",
     room_bedroom: "Dormitor",
     room_kids: "Camera copiilor",
@@ -125,5 +125,8 @@ export default {
     room_cellar: "Pivniță",
     room_attic: "Pod",
     room_veranda: "Verandă",
+    room_terrace: "Terasă",
+    room_garden: "Grădină",
+    room_pool: "Piscină",
   },
 };

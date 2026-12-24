@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.10.0 - 2026-12-24
+
+### Features
+
+- `room_type`: the **terrace**, the **garden** and the **pool**, by day and by night, the detectors under the porch of the
+  house (a shed, a pool house, a summer kitchen). Guessed from the area's name or icon, like the other rooms.
+- An area named *Balcony* (in any language of the card) shows the loggia; only its icon did.
+- `room_type: none` is called *Neutral* in the visual editor, as in the other cards.
+
 ## 1.9.0 - 2026-12-24
 
 ### Features

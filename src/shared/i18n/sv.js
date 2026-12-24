@@ -101,7 +101,7 @@ export default {
     ed_room_type: "Rumstyp",
     ed_room_type_helper: "Väggfärg, möbler och golv i bilden; automatiskt: från områdets namn eller ikon",
     room_auto: "Automatiskt",
-    room_none: "Ingen (endast kortets tema)",
+    room_none: "Neutral",
     room_living: "Vardagsrum",
     room_bedroom: "Sovrum",
     room_kids: "Barnrum",
@@ -125,5 +125,8 @@ export default {
     room_cellar: "Källare",
     room_attic: "Vind",
     room_veranda: "Uterum",
+    room_terrace: "Terrass",
+    room_garden: "Trädgård",
+    room_pool: "Pool",
   },
 };

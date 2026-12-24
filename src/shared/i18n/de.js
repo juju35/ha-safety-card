@@ -101,7 +101,7 @@ export default {
     ed_room_type: "Raumtyp",
     ed_room_type_helper: "Wandfarbe, Möbel und Boden des Bildes; automatisch: aus Name oder Symbol des Bereichs",
     room_auto: "Automatisch",
-    room_none: "Keiner (nur Kartenthema)",
+    room_none: "Neutral",
     room_living: "Wohnzimmer",
     room_bedroom: "Schlafzimmer",
     room_kids: "Kinderzimmer",
@@ -125,5 +125,8 @@ export default {
     room_cellar: "Keller",
     room_attic: "Dachboden",
     room_veranda: "Wintergarten",
+    room_terrace: "Terrasse",
+    room_garden: "Garten",
+    room_pool: "Pool",
   },
 };

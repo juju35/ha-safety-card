@@ -101,7 +101,7 @@ export default {
     ed_room_type: "Tipo de habitación",
     ed_room_type_helper: "Color de pared, muebles y suelo de la imagen; automático: según el nombre o el icono del área",
     room_auto: "Automático",
-    room_none: "Ninguno (solo el tema de la tarjeta)",
+    room_none: "Neutro",
     room_living: "Salón",
     room_bedroom: "Dormitorio",
     room_kids: "Habitación infantil",
@@ -125,5 +125,8 @@ export default {
     room_cellar: "Bodega",
     room_attic: "Desván",
     room_veranda: "Galería acristalada",
+    room_terrace: "Terraza",
+    room_garden: "Jardín",
+    room_pool: "Piscina",
   },
 };

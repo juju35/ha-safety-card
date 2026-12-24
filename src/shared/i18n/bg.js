@@ -101,7 +101,7 @@ export default {
     ed_room_type: "Вид стая",
     ed_room_type_helper: "Цвят на стените, мебели и под на изображението; автоматично: по името или иконата на зоната",
     room_auto: "Автоматично",
-    room_none: "Няма (само темата на картата)",
+    room_none: "Неутрално",
     room_living: "Всекидневна",
     room_bedroom: "Спалня",
     room_kids: "Детска стая",
@@ -125,5 +125,8 @@ export default {
     room_cellar: "Мазе",
     room_attic: "Таван",
     room_veranda: "Веранда",
+    room_terrace: "Тераса",
+    room_garden: "Градина",
+    room_pool: "Басейн",
   },
 };

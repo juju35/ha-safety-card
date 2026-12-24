@@ -30,8 +30,13 @@ const SC_PLACES = {
   cellar: ["stone", "concrete"],
   attic: ["attic", "parquet"],
   veranda: ["deck", "tiles"],
+  terrace: ["deck", "deck"],
+  garden: ["deck", "lawn"],
+  pool: ["deck", "concrete"],
 };
-const SC_FLOORS = { parquet: "warm", tiles: "cool", concrete: "front", deck: "deck" };
+const SC_FLOORS = { parquet: "warm", tiles: "cool", concrete: "front", deck: "deck", lawn: "sky" };
+// In the open air: the detectors hang from the porch of the house.
+const SC_OPEN_AIR = ["terrace", "garden", "pool"];
 
 // The colour the state gives the wall, over the whole banner.
 const SC_WASHES = { smoke: ["#e53935", 0.11, 0.2], heat: ["#ff7a1a", 0.1, 0.12], co: ["#f59e0b", 0.15, 0.17], gas: ["#7cb518", 0.16, 0.19], leak: ["#1e88e5", 0.09, 0.16] };
@@ -57,7 +62,8 @@ export const scSceneSvg = (s, night, kinds = [], warn = undefined, room = null) 
   const [color, day, dark] = SC_WASHES[state] || [];
   const walls = drawOnce("w", `${night} ${color} ${place} ${ground}`, () => `${wallSvg(k, place)}${color ? rectSvg(-1200, 0, 1656, 80, color, 0, `opacity="${k(day, dark)}"`) : ""}${floorSvg(k, ground)}`);
   // On a narrow card the scene is smaller: the ceiling its detectors hang from shows above it.
-  const ceiling = rectSvg(-1200, -60, 1656, 61, mixHex(k.wall, k("#ffffff", "#8592a5"), k(0.75, 0.16))) + rectSvg(-1200, 0, 1656, 1, mixHex(k.wall, "#5b6778", 0.3));
+  const left = SC_OPEN_AIR.includes(room) ? 222 : -1200;
+  const ceiling = rectSvg(left, -60, 456 - left, 61, mixHex(k.wall, k("#ffffff", "#8592a5"), k(0.75, 0.16))) + rectSvg(left, 0, 456 - left, 1, mixHex(k.wall, "#5b6778", 0.3));
   const art = drawOnce("s", [state, night, kinds, warn, room].join(" "), () => ceiling + safetyScene(k, state, kinds, warn, room));
   return `<svg class="sc-walls" width="100%" height="90" aria-hidden="true" focusable="false"><svg x="100%" overflow="visible"><g transform="translate(-456 0)">${walls}</g></svg></svg>
     <svg class="sc-scene" viewBox="200 -30 256 120" aria-hidden="true" focusable="false">${art}</svg>`;

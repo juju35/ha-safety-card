@@ -97,7 +97,7 @@ export const needBubble = (k, s, x, y, up) => {
 };
 
 // How far the furniture of a room moves, when it is not as the others.
-const ROOM_SHIFT = { none: -12, dining: 2, toilets: 8, hallway: -8, loggia: 0, veranda: 0 };
+const ROOM_SHIFT = { none: -12, dining: 2, toilets: 8, hallway: -8, loggia: 0, veranda: 0, terrace: 0, garden: 0, pool: 0 };
 
 // The detectors for the state of the home. In alarm, the one sounding stands large in front of what it detects, the others
 // stay in sight at rest. `kinds`: the kinds the card shows; `warn`: the one needing a look; `room`: the room they are in.

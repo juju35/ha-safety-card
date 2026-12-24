@@ -96,27 +96,32 @@ export const needBubble = (k, s, x, y, up) => {
   return o + pathSvg(`M${x} ${y + 5}l13 22h-26Z`, "none", LOOK_AMBER, 3) + pathSvg(`M${x} ${y + 13}v6`, "none", LOOK_AMBER, 3) + dotSvg(x, y + 23.4, 1.7, LOOK_AMBER);
 };
 
+// How far the furniture of a room moves, when it is not as the others.
+const ROOM_SHIFT = { none: -12, dining: 2, toilets: 8, hallway: -8, loggia: 0, veranda: 0 };
+
 // The detectors for the state of the home. In alarm, the one sounding stands large in front of what it detects, the others
-// stay in sight at rest. `kinds`: the kinds the card shows; `warn`: the one needing a look.
-export const safetyScene = (k, s, kinds, warn) => {
+// stay in sight at rest. `kinds`: the kinds the card shows; `warn`: the one needing a look; `room`: the room they are in.
+export const safetyScene = (k, s, kinds, warn, room = null) => {
+  // The furniture of the room, easy to recognise; without a room, that of where such an alarm goes off, quieter.
+  const decor = (name, dx, ...rest) => (room ? decorSvg(k, room, ROOM_SHIFT[room] ?? -6, k(0.4, 0.44), null) : decorSvg(k, name, dx, ...rest));
   let d, g, o, c, b, main;
   const up = [...kinds].filter((q) => ["smoke", "heat"].includes(q)).map((q) => q);
   const wall = [...kinds].filter((q) => ["co", "gas"].includes(q)).map((q) => q);
   const m = k(0.62, 0.68);
   if (s === "none") {
     d = k("#8d98a6", "#8592a5");
-    return decorSvg(k, "hallway", -8, m) + pathSvg("M238 -2h104v11h-104ZM242 9h96l-9 13q-2 3 -6 3h-66q-4 0 -6 -3Z", mixHex(k.wall, "#ffffff", k(0.5, 0.06)), d, 1.6, 'stroke-dasharray="4 3.500"') +
+    return decor("hallway", -8, m) + pathSvg("M238 -2h104v11h-104ZM242 9h96l-9 13q-2 3 -6 3h-66q-4 0 -6 -3Z", mixHex(k.wall, "#ffffff", k(0.5, 0.06)), d, 1.6, 'stroke-dasharray="4 3.500"') +
       dotSvg(290, 16, 5, d) + pathSvg("M290 38v26M277 51h26", "none", d, 3.4) + rectSvg(262, 33, 56, 36, "none", 8, `stroke="${d}" stroke-width="1.8" stroke-dasharray="4 3.500"`) +
       plantSvg(k, 404);
   }
   if (s === "smoke") {
     g = k("#6d7683", "#98a2b2");
-    o = decorSvg(k, "hallway", -4, m) + glowSvg(290, 14, 140, ALARM_RED, 0.5, 90) + ceilingDetector(k, 290, 1, false, ALARM_RED, true);
+    o = decor("hallway", -4, m) + glowSvg(290, 14, 140, ALARM_RED, 0.5, 90) + ceilingDetector(k, 290, 1, false, ALARM_RED, true);
     o += pairs([[262, 64, 14, 0.78], [282, 54, 17, 0.82], [304, 62, 16, 0.78], [290, 70, 13, 0.86], [266, 45, 10, 0.58], [308, 43, 11, 0.58], [326, 70, 10, 0.62], [244, 72, 9, 0.52]]).map(([i, [x, y, r, a]]) => `<circle class="sc-puff p${i % 3}" cx="${x}" cy="${y}" r="${r}" fill="${g}" opacity="${a}"/>`).join("");
     return o + alarmRings(290, 18, ALARM_RED, 62) + otherDetectors(k, kinds, s);
   }
   if (s === "heat") {
-    o = decorSvg(k, "kitchen", -6, m, [310, 40, 90, 34]) + glowSvg(276, 34, 130, "#ff7a1a", 0.6, 75) + ceilingDetector(k, 276, 0.8, true, ALARM_RED, true) +
+    o = decor("kitchen", -6, m, [310, 40, 90, 34]) + glowSvg(276, 34, 130, "#ff7a1a", 0.6, 75) + ceilingDetector(k, 276, 0.8, true, ALARM_RED, true) +
       muted(k, rectSvg(208, 69, 136, 4, "#c99a68", 1) + rectSvg(212, 73, 128, 7, "#8fb8c4"), 0.2);
     o += rectSvg(236, 67, 74, 2.4, "#232a34", 1) + pathSvg("M246 68h54", "none", "#ff5a1f", 2) + rectSvg(243, 51, 60, 17, "#39424e", 4) +
       rectSvg(301, 53, 30, 5, "#39424e", 2.5) + rectSvg(304, 54, 24, 1.4, "#8d98a6", 0.7) + rectSvg(246, 53, 54, 2, "#8d98a6", 1, 'opacity=".7"') +
@@ -126,7 +131,7 @@ export const safetyScene = (k, s, kinds, warn) => {
   }
   if (s === "co" || s === "gas") {
     c = s === "co" ? "#f59e0b" : "#7cb518";
-    o = decorSvg(k, s === "co" ? "laundry" : "kitchen", -10, m, [330, 38, 110, 44]) + glowSvg(290, 42, 140, c, 0.5, 85);
+    o = decor(s === "co" ? "laundry" : "kitchen", -10, m, [330, 38, 110, 44]) + glowSvg(290, 42, 140, c, 0.5, 85);
     if (s === "gas") {
       o += [0, 1, 3, 4].map((i) => `<path class="sc-fume f${i % 3}" d="M${216 + i * 30} 80q-12 -14 0 -26t0 -26"/>`).join("");
     } else {
@@ -136,7 +141,7 @@ export const safetyScene = (k, s, kinds, warn) => {
   }
   if (s === "leak") {
     b = "#1e88e5";
-    o = decorSvg(k, "bathroom", -8, m, [330, 40, 100, 44]) + glowSvg(276, 70, 130, b, 0.45, 60);
+    o = decor("bathroom", -8, m, [330, 40, 100, 44]) + glowSvg(276, 70, 130, b, 0.45, 60);
     o += pathSvg("M206 18H252q8 0 8 8v8", "none", mixHex(k("#8d98a6", "#66718c"), k.wall, 0.25), 10) + pathSvg("M206 15.500H251", "none", mixHex(k("#dfe5eb", "#98a2b2"), k.wall, 0.2), 2) +
       rectSvg(251, 32, 18, 6, mixHex(k("#8d98a6", "#66718c"), k.wall, 0.1), 2) + rectSvg(222, 7, 5, 8, k.t2) + rectSvg(214, 4, 21, 4.5, mixHex(ALARM_RED, k.wall, 0.35), 2);
     o += '<ellipse class="sc-puddle" cx="284" cy="81" rx="80" ry="7" fill="#4aa8f0"/><ellipse class="sc-puddle" cx="276" cy="80" rx="48" ry="3.400" fill="#a9d8fb"/>';
@@ -146,7 +151,7 @@ export const safetyScene = (k, s, kinds, warn) => {
   }
   if (s === "battery" || s === "check") {
     main = warn || (kinds.length ? kinds[0] : "smoke");
-    o = decorSvg(k, "bedroom", -8, m, [320, 38, 110, 44]) + glowSvg(284, 30, 110, LOOK_AMBER, 0.4, 66);
+    o = decor("bedroom", -8, m, [320, 38, 110, 44]) + glowSvg(284, 30, 110, LOOK_AMBER, 0.4, 66);
     if (["co", "gas"].includes(main)) {
       o += wallDetector(k, main, 268, 12, 58, LOOK_AMBER, true) + needBubble(k, s, 353, 24, false) + otherDetectors(k, [...kinds].filter((q) => ["smoke", "heat", "leak"].includes(q)).map((q) => q), main);
     } else {
@@ -158,7 +163,7 @@ export const safetyScene = (k, s, kinds, warn) => {
     }
     return o;
   }
-  o = decorSvg(k, "hallway", -8, k(0.7, 0.74), [310, 40, 130, 46]) + plantSvg(k, 432, 0.6);
+  o = decor("hallway", -8, k(0.7, 0.74), [310, 40, 130, 46]) + plantSvg(k, 432, 0.6);
   if (up.length === 1) {
     o += ceilingDetector(k, 284, 1, up[0] === "heat", QUIET_GREEN, false);
   } else {

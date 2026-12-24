@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.9.0 - 2026-12-24
+
+### Features
+
+- The detectors stand in **their room**: with an `area`, the header shows its wall, its floor and its furniture, guessed from
+  the area's name or icon, by day and by night, in every state. It was the same wall for every room.
+- `room_type` (both cards, the overview, also in the visual editor) picks one of twenty-three rooms, or `none` for a neutral
+  one. A card for the whole home keeps its quiet wall.
+
 ## 1.8.0 - 2026-12-24
 
 ### Features

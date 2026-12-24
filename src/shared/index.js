@@ -8,6 +8,7 @@ import "./i18n/tables.js";
 import "./i18n-helpers.js";
 import "./safety-detectors.js";
 import "./safety-illustration.js";
+import "./scene-rooms.js";
 import "./scene-kit.js";
 import "./scene-furniture.js";
 import "./scene-detectors.js";

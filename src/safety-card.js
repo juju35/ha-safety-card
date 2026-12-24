@@ -20,6 +20,7 @@ class SafetyCard extends RcCard {
     battery_threshold: 20,
     illustration: true,
     illustration_theme: "auto",
+    room_type: "auto",
     exclude: [],
   };
 
@@ -201,7 +202,7 @@ class SafetyCard extends RcCard {
     const sub = [...new Set(named.map((i) => i.name))].join(", ");
     return `
       <div class="hero sc-${scene}${this._night() ? " night" : ""}">
-        ${scSceneSvg(scene, this._night(), scKindsOf(items), warn)}
+        ${scSceneSvg(scene, this._night(), scKindsOf(items), warn, scRoomType(this._config, this._hass.areas?.[this._config.area]))}
         <div class="head htext${nav ? " nav" : ""}"${nav ? ' role="link" tabindex="0"' : ""}>
           <div class="badge" title="${rcEsc(v.status)}"><ha-icon icon="${rcEsc(v.icon)}"></ha-icon></div>
           <div class="titles">
@@ -340,7 +341,7 @@ const scExcludeField = (card, hass, config) => {
   return rcEntitiesField("exclude", ids);
 };
 
-const SC_CARD_HELPERS = ["area", "title", "layout", "illustration", "illustration_theme", "test_button", "include", "exclude", ...RC_ADVANCED_HELPERS];
+const SC_CARD_HELPERS = ["area", "title", "layout", "illustration", "illustration_theme", "room_type", "test_button", "include", "exclude", ...RC_ADVANCED_HELPERS];
 
 // The fields of both editors: `extra` holds the full card's own booleans, `zoom` the mini card's.
 const scSchema = (card, booleans) => (lang, hass, config) => [
@@ -351,6 +352,7 @@ const scSchema = (card, booleans) => (lang, hass, config) => [
   rcLayoutField(SC_I18N, lang),
   ...rcBooleans(...booleans),
   { name: "illustration_theme", selector: { select: { mode: "dropdown", options: ["auto", "day", "night"].map((value) => ({ value, label: rcT(SC_I18N, lang, `theme_${value}`) })) } } },
+  scRoomTypeField(lang),
   { name: "battery_threshold", selector: { number: { min: 5, max: 50, step: 5, mode: "slider", unit_of_measurement: "%" } } },
   ...rcIncludeField(card, hass, config),
   ...scExcludeField(card, hass, config),

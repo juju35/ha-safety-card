@@ -3,6 +3,7 @@ import { RC_HOLD_MS, RC_MOVE_PX, RC_REPEAT_MS } from "./discovery-rules.js";
 import { rcMorph, rcOnce } from "./overviews.js";
 import { rcBindNav, rcCall, rcEsc, rcLang, rcMemo, rcMoreInfo, rcPluralKey, rcT, textWidth } from "./helpers.js";
 import { RC_BASE_STYLES } from "./common-styles.js";
+import { fitScene } from "./safety-illustration.js";
 
 export class RcCard extends HTMLElement {
   constructor() {
@@ -144,9 +145,10 @@ export class RcCard extends HTMLElement {
       const t = pill.closest(".titles");
       const r = t.getBoundingClientRect();
       const box = hero.getBoundingClientRect();
-      const floor = hero.querySelector(".ground")?.getBoundingClientRect().top ?? box.bottom;
+      const floor = box.bottom - 10;
       if (r.bottom > floor + 0.5 || r.top < box.top - 0.5 || natural > r.width + 0.05) host.setAttribute("data-dot", "");
     }
+    fitScene(root, ".titles :is(.title, .sub, .hpill)", 0.36);
   }
 
   disconnectedCallback() {

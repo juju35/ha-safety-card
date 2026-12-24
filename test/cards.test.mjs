@@ -112,7 +112,7 @@ test("heat: a heat detector is an alarm kind, ranked right after smoke, with its
   assert.equal(d.level, "alert");
   assert.equal(d.state, "Heat detected · just now");
   assert.equal(d.icon, "mdi:fire-alert");
-  assert.match(html(card), /sc-haze heat/, "the heat scene");
+  assert.match(html(card), /class="sc-wave w0"/, "the heat scene");
   // Listed explicitly, it is kept too.
   const listed = make("safety-card", { entities: [{ entity: "binary_sensor.kitchen_hood_heat", name: "Hood heat" }] }, h);
   assert.ok(listed._items.some((i) => i.id === "binary_sensor.kitchen_hood_heat"));

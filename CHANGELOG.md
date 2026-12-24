@@ -8,6 +8,7 @@
   house (a shed, a pool house, a summer kitchen). Guessed from the area's name or icon, like the other rooms.
 - An area named *Balcony* (in any language of the card) shows the loggia; only its icon did.
 - `room_type: none` is called *Neutral* in the visual editor, as in the other cards.
+- **The same rooms everywhere**: the furniture is the one of the banners of ha-dashboard-header, so that a room looks the same in every ha-* card: the purple sofa, the billiard table, the whole loggia with its two armchairs…
 
 ## 1.9.0 - 2026-12-24
 

@@ -2,6 +2,8 @@
 // The room behind the detectors (`room_type`, guessed from the area's name or icon): its wall, its floor and its furniture;
 // `none` for a neutral room.
 export const SC_ROOM_TYPES = ["living", "bedroom", "kids", "kitchen", "dining", "bathroom", "toilets", "hallway", "entry", "office", "laundry", "loggia", "garage", "nursery", "teen", "guest", "cinema", "gym", "games", "workshop", "cellar", "attic", "veranda", "terrace", "garden", "pool"];
+// In the open air: the detectors hang from the porch of the house.
+export const SC_OPEN_AIR = ["terrace", "garden", "pool"];
 
 // The room type from the area's name (any language the cards speak, French and English first), else its icon.
 export const SC_ROOM_NAMES = [

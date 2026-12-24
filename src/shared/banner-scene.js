@@ -1,6 +1,7 @@
 // ---------------------------------------------------------------------------
 // The picture of the header: its wall, its floor and its detectors
 // ---------------------------------------------------------------------------
+import { SC_OPEN_AIR } from "./scene-rooms.js";
 import { safetyScene } from "./scene-detectors.js";
 import { WALLS, countIds, floorSvg, mixHex, rectSvg, scenePalette, wallSvg } from "./scene-kit.js";
 
@@ -35,8 +36,6 @@ const SC_PLACES = {
   pool: ["deck", "concrete"],
 };
 const SC_FLOORS = { parquet: "warm", tiles: "cool", concrete: "front", deck: "deck", lawn: "sky" };
-// In the open air: the detectors hang from the porch of the house.
-const SC_OPEN_AIR = ["terrace", "garden", "pool"];
 
 // The colour the state gives the wall, over the whole banner.
 const SC_WASHES = { smoke: ["#e53935", 0.11, 0.2], heat: ["#ff7a1a", 0.1, 0.12], co: ["#f59e0b", 0.15, 0.17], gas: ["#7cb518", 0.16, 0.19], leak: ["#1e88e5", 0.09, 0.16] };

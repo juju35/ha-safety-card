@@ -537,3 +537,38 @@ test("overview: an open room shows its safety card (area, exclude, threshold, la
   ov._clearPanel();
   assert.equal(ov._details.length, 0);
 });
+
+test("room_type: guessed from the area's name or icon, a chosen one wins, none is neutral", () => {
+  const room = (config, area) => sc.scRoomType(config, area);
+  for (const [name, type] of [["Kitchen", "kitchen"], ["Chambre bébé", "nursery"], ["Cave", "cellar"], ["Grenier", "attic"], ["Salle de bain", "bathroom"], ["Garage", "garage"]]) assert.equal(room({}, { name }), type, name);
+  assert.equal(room({}, { name: "Zone 3", icon: "mdi:sofa" }), "living");
+  assert.equal(room({ room_type: "auto" }, undefined), null, "the whole home");
+  assert.equal(room({}, { name: "Zone 3" }), null);
+  assert.equal(room({ room_type: "garage" }, { name: "Kitchen" }), "garage");
+  assert.equal(room({ room_type: "none" }, { name: "Kitchen" }), "none");
+});
+
+test("every room has a picture of its own in every state, clean markup, day and night", () => {
+  const kinds = ["smoke", "heat", "co", "gas", "leak"];
+  for (const state of ["ok", ...kinds, "battery", "check"])
+    for (const night of [false, true]) {
+      const drawn = [null, "none", ...sc.SC_ROOM_TYPES].map((room) => {
+        const svg = sc.scSceneSvg(state, night, kinds, "smoke", room);
+        assert.doesNotMatch(svg, /undefined|NaN|null/, `${state} ${room}`);
+        const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+        assert.equal(new Set(ids).size, ids.length, `${state} ${room}: ids`);
+        for (const [, ref] of svg.matchAll(/url\(#([^)]+)\)/g)) assert.ok(ids.includes(ref), `${state} ${room}: ${ref}`);
+        return svg;
+      });
+      assert.equal(new Set(drawn).size, drawn.length, `${state}: a picture for each room`);
+    }
+});
+
+test("the cards draw their room: the area's, the chosen one, none for the whole home", () => {
+  const art = (tag, config) => html(make(tag, config)).match(/<svg class="sc-walls"[\s\S]*?<\/svg><\/svg>/)?.[0];
+  for (const tag of ["safety-card", "safety-mini-card"]) {
+    assert.notEqual(art(tag, { area: "kitchen" }), art(tag, { area: "bedroom" }), tag);
+    assert.equal(art(tag, { area: "kitchen", room_type: "bedroom" }), art(tag, { area: "bedroom" }), tag);
+  }
+  assert.ok(art("safety-card", {}));
+});

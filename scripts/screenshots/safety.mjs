@@ -10,6 +10,10 @@ await shoot({ prefix: "safety", tag: "safety-card", shots: pair("room", { scene:
 // A room with a water leak sensor alone: the scene draws its pipe and floor sensor, no ceiling smoke detector.
 await shoot({ prefix: "safety", tag: "safety-card", shots: pair("leak-only", { scene: "clear", config: { area: "bathroom" } }), setup });
 await shoot({ prefix: "safety", tag: "safety-card", shots: pair("tiles", { scene: "maintenance", width: 380, config: { layout: "tiles", columns: 1 } }), setup });
+// The room behind the detectors: safety-decor-nursery, safety-decor-kitchen, safety-decor-garage, safety-decor-cellar, and the
+// neutral one, safety-decor-none.
+for (const room_type of ["nursery", "kitchen", "garage", "cellar", "none"])
+  await shoot({ prefix: "safety-decor", tag: "safety-card", shots: pair(room_type, { scene: "clear", config: { area: "living", room_type } }), setup });
 // The mini card, and the same card zoomed in (its zoom button clicked).
 await shoot({
   prefix: "safety-mini",

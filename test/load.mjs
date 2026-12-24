@@ -93,7 +93,7 @@ export const load = () => {
   vm.runInContext(read("shared"), ctx, { filename: fileURLToPath(new URL("shared.js", root)) });
   for (const c of cards) vm.runInContext(`{${read(c)}}\n`, ctx, { filename: fileURLToPath(new URL(`${c}.js`, root)) });
   return vm.runInContext(
-    `({ RcCard, RC_I18N, SC_I18N, rcLang, scRead, scDetectors, scAlarmKind, customElements, window,
+    `({ RcCard, RC_I18N, SC_I18N, rcLang, scRead, scDetectors, scAlarmKind, scSceneSvg, scRoomType, SC_ROOM_TYPES, customElements, window,
        cards: Object.fromEntries(${JSON.stringify([...cards, "safety-mini-card"])}.map((t) => [t, customElements.get(t)])) })`,
     ctx,
   );

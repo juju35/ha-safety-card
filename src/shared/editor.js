@@ -210,3 +210,9 @@ export const rcRegister = (card, editor, name, description) => {
 if (!customElements.get("safety-overview-card")) {
   console.info(`%c HA-SAFETY-CARD %c v${RC_VERSION} `, "background:#c62828;color:#fff;font-weight:700", "");
 }
+
+// The room of the picture (`room_type`), for both cards.
+export const scRoomTypeField = (lang) => ({
+  name: "room_type",
+  selector: { select: { mode: "dropdown", options: ["auto", "none", ...SC_ROOM_TYPES].map((value) => ({ value, label: rcT(SC_I18N, lang, `room_${value}`) })) } },
+});

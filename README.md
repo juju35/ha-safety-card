@@ -160,6 +160,7 @@ type: custom:safety-overview-card
 | `navigation_path` | string | | A tap on the header opens this dashboard path |
 | `illustration` | boolean | `true` | Both: the header with the detectors drawn and animated; `false` for the classic header |
 | `illustration_theme` | `auto` \| `day` \| `night` | `auto` | Both: `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night` |
+| `room_type` | string | `auto` | Both: the room behind the detectors (wall, floor, furniture) — `living`, `bedroom`, `kids`, `kitchen`, `dining`, `bathroom`, `toilets`, `hallway`, `entry`, `office`, `laundry`, `loggia`, `garage`, `nursery`, `teen`, `guest`, `cinema`, `gym`, `games`, `workshop`, `cellar`, `attic`, `veranda`, or `none` for a neutral room. `auto`: from the name or the icon of the `area`; without an area, or when they tell nothing, a quiet wall |
 | `columns` | number | `2` | Tiles per row (1–4); one per row on a narrow card |
 | `layout` | `compact` \| `tiles` | `compact` | `tiles`: large tiles, the size of Home Assistant's Tile card |
 | `only_alerts` | boolean | `false` | Full card only: show only the detectors in alarm or needing a look (always the case in the mini card's compact view) |
@@ -186,6 +187,7 @@ type: custom:safety-overview-card
 | `hide_when_clear` | boolean | `false` | Hide the card when every detector of the home is fine (no alarm, nothing to check); it shows again on its own at the first alarm or maintenance need |
 | `illustration` | boolean | `true` | The detectors drawn and animated in the header, for the state of every detector; `false`: the classic header |
 | `illustration_theme` | `auto` \| `day` \| `night` | `auto` | Day or night picture, as on the safety card |
+| `room_type` | string | `auto` | The room behind the detectors, as on the safety card; `auto`: a quiet wall |
 | `battery_threshold` | number | `20` | Battery level (%) under which a detector needs a look |
 | `exclude_areas` | list | | Rooms to leave out |
 | `exclude` | list | | Detectors to leave out |
@@ -205,6 +207,14 @@ type: custom:safety-overview-card
 |---|---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-safety-card/main/screenshots/safety-room.png" alt="One room" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-safety-card/main/screenshots/safety-leak-only.png" alt="A water leak sensor alone" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-safety-card/main/screenshots/safety-tiles.png" alt="Large tiles" width="320"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-safety-card/main/screenshots/safety-room-dark.png" alt="One room, dark" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-safety-card/main/screenshots/safety-leak-only-dark.png" alt="A water leak sensor alone, dark" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-safety-card/main/screenshots/safety-tiles-dark.png" alt="Large tiles, dark" width="320"> |
+
+| The room of the detectors (`room_type`) | |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-safety-card/main/screenshots/safety-decor-nursery.png" alt="Baby's room" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-safety-card/main/screenshots/safety-decor-nursery-dark.png" alt="Baby's room, dark" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-safety-card/main/screenshots/safety-decor-kitchen.png" alt="Kitchen" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-safety-card/main/screenshots/safety-decor-kitchen-dark.png" alt="Kitchen, dark" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-safety-card/main/screenshots/safety-decor-garage.png" alt="Garage" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-safety-card/main/screenshots/safety-decor-garage-dark.png" alt="Garage, dark" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-safety-card/main/screenshots/safety-decor-cellar.png" alt="Cellar" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-safety-card/main/screenshots/safety-decor-cellar-dark.png" alt="Cellar, dark" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-safety-card/main/screenshots/safety-decor-none.png" alt="Neutral room" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-safety-card/main/screenshots/safety-decor-none-dark.png" alt="Neutral room, dark" width="400"> |
 
 **Alarm animation**: the detectors sounding blink, the banner's icon blinks with them and the header badge pulses (steady with `blink: false`, or when the system asks for reduced motion).
 

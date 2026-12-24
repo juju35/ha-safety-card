@@ -10,7 +10,7 @@ const SC_OTHER = "_other";
 class SafetyOverviewCard extends rcRoomsPanel(RcCard) {
   static tag = "safety-overview-card";
   static i18n = SC_I18N;
-  static defaults = { zoom: true, hide_when_clear: false, illustration: true, illustration_theme: "auto", sort: "state", battery_threshold: 20, exclude_areas: [], exclude: [], rooms: [] };
+  static defaults = { zoom: true, hide_when_clear: false, illustration: true, illustration_theme: "auto", room_type: "auto", sort: "state", battery_threshold: 20, exclude_areas: [], exclude: [], rooms: [] };
 
   static getStubConfig() {
     return {};
@@ -183,7 +183,7 @@ class SafetyOverviewCard extends rcRoomsPanel(RcCard) {
     const sub = alarms.length ? `<div class="sub" title="${rcEsc(rooms)}">${rcEsc(rooms)}</div>` : chips ? `<div class="sub hchips">${chips}</div>` : "";
     return `
       <div class="hero sc-${scene}${this._night() ? " night" : ""}">
-        ${scSceneSvg(scene, this._night(), scKindsOf(dets), dets.find((d) => d.level === "warn")?.kinds[0])}
+        ${scSceneSvg(scene, this._night(), scKindsOf(dets), dets.find((d) => d.level === "warn")?.kinds[0], scRoomType(this._config, null))}
         <div class="head htext">
           <div class="badge" title="${rcEsc(status)}"><ha-icon icon="${rcEsc(icon)}"></ha-icon></div>
           <div class="titles">
@@ -268,7 +268,7 @@ class SafetyOverviewCard extends rcRoomsPanel(RcCard) {
 // ── Editor ───────────────────────────────────────────────────────────────────
 const SafetyOverviewCardEditor = rcEditor({
   card: SafetyOverviewCard,
-  helpers: ["title", "zoom", "illustration", "illustration_theme", "exclude", ...RC_ADVANCED_HELPERS],
+  helpers: ["title", "zoom", "illustration", "illustration_theme", "room_type", "exclude", ...RC_ADVANCED_HELPERS],
   schema: (lang, hass, config) => {
     const probe = hass ? rcProbe(SafetyOverviewCard, hass, { ...config, exclude_areas: [], exclude: [], zoom: false }) : null;
     const rooms = probe ? probe._collect() : [];
@@ -278,6 +278,7 @@ const SafetyOverviewCardEditor = rcEditor({
       ...rcOverviewFields(SC_I18N, lang),
       ...rcBooleans("show_title", "illustration", "zoom", "hide_when_clear"),
       { name: "illustration_theme", selector: { select: { mode: "dropdown", options: ["auto", "day", "night"].map((value) => ({ value, label: rcT(SC_I18N, lang, `theme_${value}`) })) } } },
+      scRoomTypeField(lang),
       { name: "battery_threshold", selector: { number: { min: 5, max: 50, step: 5, mode: "slider", unit_of_measurement: "%" } } },
       { name: "exclude_areas", selector: { select: { multiple: true, mode: "dropdown", options: rooms.map((x) => ({ value: x.id, label: x.name })) } } },
       ...rcEntitiesField("exclude", ids),

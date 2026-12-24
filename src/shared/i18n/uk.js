@@ -101,7 +101,7 @@ export default {
     ed_room_type: "Тип кімнати",
     ed_room_type_helper: "Колір стін, меблі та підлога зображення; автоматично: за назвою або значком зони",
     room_auto: "Автоматично",
-    room_none: "Немає (лише тема картки)",
+    room_none: "Нейтральний фон",
     room_living: "Вітальня",
     room_bedroom: "Спальня",
     room_kids: "Дитяча",
@@ -125,5 +125,8 @@ export default {
     room_cellar: "Підвал",
     room_attic: "Горище",
     room_veranda: "Веранда",
+    room_terrace: "Тераса",
+    room_garden: "Сад",
+    room_pool: "Басейн",
   },
 };

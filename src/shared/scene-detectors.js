@@ -1,6 +1,7 @@
 // ---------------------------------------------------------------------------
 // The pictures of the header: the detectors in front, in full colour, for each state of the home
 // ---------------------------------------------------------------------------
+import { SC_OPEN_AIR } from "./scene-rooms.js";
 import { decorSvg } from "./scene-furniture.js";
 import { dotSvg, glowSvg, labelSvg, mixHex, muted, nextId, pairs, pathSvg, rectSvg, seq, shadowSvg } from "./scene-kit.js";
 
@@ -97,13 +98,13 @@ export const needBubble = (k, s, x, y, up) => {
 };
 
 // How far the furniture of a room moves, when it is not as the others.
-const ROOM_SHIFT = { none: -12, dining: 2, toilets: 8, hallway: -8, loggia: 0, veranda: 0 };
+const ROOM_SHIFT = { none: -12 };
 
 // The detectors for the state of the home. In alarm, the one sounding stands large in front of what it detects, the others
 // stay in sight at rest. `kinds`: the kinds the card shows; `warn`: the one needing a look; `room`: the room they are in.
 export const safetyScene = (k, s, kinds, warn, room = null) => {
   // The furniture of the room, easy to recognise; without a room, that of where such an alarm goes off, quieter.
-  const decor = (name, dx, ...rest) => (room ? decorSvg(k, room, ROOM_SHIFT[room] ?? -6, k(0.4, 0.44), null) : decorSvg(k, name, dx, ...rest));
+  const decor = (name, dx, ...rest) => (room ? decorSvg(k, room, ROOM_SHIFT[room] ?? 0, k(0.3, 0.34), null) : decorSvg(k, name, dx, ...rest));
   let d, g, o, c, b, main;
   const up = [...kinds].filter((q) => ["smoke", "heat"].includes(q)).map((q) => q);
   const wall = [...kinds].filter((q) => ["co", "gas"].includes(q)).map((q) => q);
@@ -163,7 +164,7 @@ export const safetyScene = (k, s, kinds, warn, room = null) => {
     }
     return o;
   }
-  o = decor("hallway", -8, k(0.7, 0.74), [310, 40, 130, 46]) + plantSvg(k, 432, 0.6);
+  o = decor("hallway", -8, k(0.7, 0.74), [310, 40, 130, 46]) + (!room || room === "none" || SC_OPEN_AIR.includes(room) ? plantSvg(k, 432, 0.6) : "");
   if (up.length === 1) {
     o += ceilingDetector(k, 284, 1, up[0] === "heat", QUIET_GREEN, false);
   } else {

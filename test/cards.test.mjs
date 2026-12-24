@@ -540,7 +540,7 @@ test("overview: an open room shows its safety card (area, exclude, threshold, la
 
 test("room_type: guessed from the area's name or icon, a chosen one wins, none is neutral", () => {
   const room = (config, area) => sc.scRoomType(config, area);
-  for (const [name, type] of [["Kitchen", "kitchen"], ["Chambre bébé", "nursery"], ["Cave", "cellar"], ["Grenier", "attic"], ["Salle de bain", "bathroom"], ["Garage", "garage"]]) assert.equal(room({}, { name }), type, name);
+  for (const [name, type] of [["Kitchen", "kitchen"], ["Chambre bébé", "nursery"], ["Cave", "cellar"], ["Grenier", "attic"], ["Salle de bain", "bathroom"], ["Garage", "garage"], ["Terrasse", "terrace"], ["Garden", "garden"], ["Pool", "pool"], ["Loggia", "loggia"], ["Balcon", "loggia"], ["Balkon", "loggia"]]) assert.equal(room({}, { name }), type, name);
   assert.equal(room({}, { name: "Zone 3", icon: "mdi:sofa" }), "living");
   assert.equal(room({ room_type: "auto" }, undefined), null, "the whole home");
   assert.equal(room({}, { name: "Zone 3" }), null);

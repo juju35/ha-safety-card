@@ -1,7 +1,9 @@
 // ── Room types ───────────────────────────────────────────────────────────────
 // The room behind the detectors (`room_type`, guessed from the area's name or icon): its wall, its floor and its furniture;
-// `none` for a neutral room. No terrace nor garden: these detectors hang from a ceiling.
-export const SC_ROOM_TYPES = ["living", "bedroom", "kids", "kitchen", "dining", "bathroom", "toilets", "hallway", "entry", "office", "laundry", "loggia", "garage", "nursery", "teen", "guest", "cinema", "gym", "games", "workshop", "cellar", "attic", "veranda"];
+// `none` for a neutral room.
+export const SC_ROOM_TYPES = ["living", "bedroom", "kids", "kitchen", "dining", "bathroom", "toilets", "hallway", "entry", "office", "laundry", "loggia", "garage", "nursery", "teen", "guest", "cinema", "gym", "games", "workshop", "cellar", "attic", "veranda", "terrace", "garden", "pool"];
+// In the open air: the detectors hang from the porch of the house.
+export const SC_OPEN_AIR = ["terrace", "garden", "pool"];
 
 // The room type from the area's name (any language the cards speak, French and English first), else its icon.
 export const SC_ROOM_NAMES = [
@@ -29,6 +31,10 @@ export const SC_ROOM_NAMES = [
   [/\bcaves?\b|cellar|basement|sous-?sol|keller|cantina|bodega|s[óo]tano/i, "cellar"],
   [/grenier|combles|attic|\bloft\b|dachboden|desv[áa]n|\b[áa]tico\b|soffitta|zolder/i, "attic"],
   [/v[ée]randa|conservatory|sun ?room|winter ?g[aä]rten|winter ?garden|jardin d.hiver|jard[ií]n de invierno|serre\b/i, "veranda"],
+  [/balc[oó]n|balk[oó]n|\bvaranda|\baltan|erk[ée]ly|балкон|μπαλκ[οό]ν/i, "loggia"],
+  [/piscine|\bpool|swimming|schwimmbad|piscina|zwembad/i, "pool"],
+  [/terras|terraza|terraz|\bpatio\b/i, "terrace"],
+  [/jard[ií][nm]|garden|\bgarten|giardin|\btuin\b|back ?yard|\byard\b|potager/i, "garden"],
 ];
 export const SC_ROOM_ICON_TYPES = [
   [/balcony/, "loggia"],
@@ -50,6 +56,9 @@ export const SC_ROOM_ICON_TYPES = [
   [/hammer|toolbox|saw-blade/, "workshop"],
   [/barrel|bottle-wine/, "cellar"],
   [/home-roof/, "attic"],
+  [/mdi:pool/, "pool"],
+  [/umbrella-beach|grill|table-picnic/, "terrace"],
+  [/tree|flower|grass|sprout|shovel/, "garden"],
 ];
 export const scGuessRoomType = (area) => {
   if (!area) return null;

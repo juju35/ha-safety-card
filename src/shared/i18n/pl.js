@@ -101,7 +101,7 @@ export default {
     ed_room_type: "Typ pomieszczenia",
     ed_room_type_helper: "Kolor ścian, meble i podłoga obrazu; automatycznie: z nazwy lub ikony obszaru",
     room_auto: "Automatycznie",
-    room_none: "Brak (tylko motyw karty)",
+    room_none: "Neutralne",
     room_living: "Salon",
     room_bedroom: "Sypialnia",
     room_kids: "Pokój dziecięcy",
@@ -125,5 +125,8 @@ export default {
     room_cellar: "Piwnica",
     room_attic: "Strych",
     room_veranda: "Weranda",
+    room_terrace: "Taras",
+    room_garden: "Ogród",
+    room_pool: "Basen",
   },
 };

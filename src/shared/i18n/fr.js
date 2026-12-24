@@ -101,7 +101,7 @@ export default {
     ed_room_type: "Type de pièce",
     ed_room_type_helper: "Couleur des murs, meubles et sol de l'image ; automatique : d'après le nom ou l'icône de la pièce",
     room_auto: "Automatique",
-    room_none: "Aucun (thème de la carte seul)",
+    room_none: "Neutre",
     room_living: "Salon",
     room_bedroom: "Chambre",
     room_kids: "Chambre d'enfant",
@@ -125,5 +125,8 @@ export default {
     room_cellar: "Cave",
     room_attic: "Grenier",
     room_veranda: "Véranda",
+    room_terrace: "Terrasse",
+    room_garden: "Jardin",
+    room_pool: "Piscine",
   },
 };

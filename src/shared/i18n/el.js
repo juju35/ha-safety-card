@@ -101,7 +101,7 @@ export default {
     ed_room_type: "Τύπος δωματίου",
     ed_room_type_helper: "Χρώμα τοίχου, έπιπλα και δάπεδο της εικόνας· αυτόματο: από το όνομα ή το εικονίδιο της περιοχής",
     room_auto: "Αυτόματο",
-    room_none: "Κανένας (μόνο το θέμα της κάρτας)",
+    room_none: "Ουδέτερο",
     room_living: "Σαλόνι",
     room_bedroom: "Υπνοδωμάτιο",
     room_kids: "Παιδικό δωμάτιο",
@@ -125,5 +125,8 @@ export default {
     room_cellar: "Κελάρι",
     room_attic: "Σοφίτα",
     room_veranda: "Χειμερινός κήπος",
+    room_terrace: "Βεράντα",
+    room_garden: "Κήπος",
+    room_pool: "Πισίνα",
   },
 };

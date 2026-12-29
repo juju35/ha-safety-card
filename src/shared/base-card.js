@@ -1,7 +1,7 @@
 // ── Base card ────────────────────────────────────────────────────────────────
 import { RC_HOLD_MS, RC_MOVE_PX, RC_REPEAT_MS } from "./discovery-rules.js";
 import { rcMorph, rcOnce } from "./overviews.js";
-import { rcBindNav, rcCall, rcEsc, rcLang, rcMemo, rcMoreInfo, rcPluralKey, rcT, textWidth } from "./helpers.js";
+import { rcBindNav, rcCall, rcEsc, rcFoldTaps, rcLang, rcMemo, rcMoreInfo, rcPluralKey, rcT, textWidth } from "./helpers.js";
 import { RC_BASE_STYLES } from "./common-styles.js";
 import { fitScene } from "./safety-illustration.js";
 
@@ -56,7 +56,7 @@ export class RcCard extends HTMLElement {
     // show_title: the header's title, hidden by the stylesheet
     this.toggleAttribute?.("hide-title", config.show_title === false);
     if (!this.shadowRoot) this._attach();
-    this._sig = null;
+    this._sig = this._folded = null;
     this._render();
   }
 
@@ -65,6 +65,7 @@ export class RcCard extends HTMLElement {
   // so that the click lands on the card itself and does nothing (the tiles already hold it, see _bindPress; this
   // covers the rest: header button, detail button, rows, popup). The pending update is rendered once released.
   _attach() {
+    rcFoldTaps(this);
     const root = this.attachShadow({ mode: "open" });
     this._onPressEnd = () => {
       window.removeEventListener("pointerup", this._onPressEnd, true);
@@ -307,7 +308,7 @@ export class RcCard extends HTMLElement {
     else if (this._openArea) this._fillPanel();
   }
 
-  _head({ icon, title, status, chips = "", allOff = false }) {
+  _head({ icon, title, status, chips = "", allOff = false, chevron = "" }) {
     const c = this._config;
     return `
       <div class="head${c.navigation_path ? " nav" : ""}"${c.navigation_path ? ' role="link" tabindex="0"' : ""}>
@@ -316,7 +317,7 @@ export class RcCard extends HTMLElement {
         ${chips}
         <button class="pill${allOff ? " action" : ""}" title="${rcEsc(allOff ? this._t("turn_all_off") : status)}"${allOff ? "" : " disabled"}>
           ${allOff ? '<ha-icon icon="mdi:power"></ha-icon>' : ""}<span class="pt">${rcEsc(status)}</span>
-        </button>
+        </button>${chevron}
       </div>`;
   }
 

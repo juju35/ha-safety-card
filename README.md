@@ -162,6 +162,7 @@ type: custom:safety-overview-card
 | `illustration_theme` | `auto` \| `day` \| `night` | `auto` | Both: `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night` |
 | `room_type` | string | `auto` | Both: the room behind the detectors (wall, floor, furniture) — `living`, `bedroom`, `kids`, `kitchen`, `dining`, `bathroom`, `toilets`, `hallway`, `entry`, `office`, `laundry`, `loggia`, `garage`, `nursery`, `teen`, `guest`, `cinema`, `gym`, `games`, `workshop`, `cellar`, `attic`, `veranda`, `terrace`, `garden`, `pool`, or `none` for a neutral room. `auto`: from the name or the icon of the `area`; without an area, or when they tell nothing, a quiet wall |
 | `columns` | number | `2` | Tiles per row (1–4); one per row on a narrow card |
+| `fold` | boolean / `auto` | — | Folds the card on its header, with the button of the mini cards: `true` folded, `false` unfolded, `auto` unfolded when a detector rings or needs a look, or something is wrong. Not set, nothing folds. **YAML only** |
 | `layout` | `compact` \| `tiles` | `compact` | `tiles`: large tiles, the size of Home Assistant's Tile card |
 | `only_alerts` | boolean | `false` | Full card only: show only the detectors in alarm or needing a look (always the case in the mini card's compact view) |
 | `hide_when_clear` | boolean | `false` | Hide the card when every detector is fine |

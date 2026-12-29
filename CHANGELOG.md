@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.11.0 - 2026-12-29
+
+### Features
+- **`fold`**: the detectors folds on its header, with the button of the mini cards. `auto` unfolds it when a detector rings or needs a look. House Card (1.12.0 or later) uses it for the open rooms; nothing changes without it.
+
 ## 1.10.1 - 2026-12-27
 
 ### Fixes

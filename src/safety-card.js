@@ -174,7 +174,8 @@ class SafetyCard extends RcCard {
     if (!v.alarms.length) this._announced = null;
     const tiles = v.shown.map((i) => this._tile(i, { cls: ` ${i.level}`, state: rcEsc(i.state) })).join("");
     const title = c.title || this._areaName() || this._t("title");
-    const head = this._illustrated() ? this._hero(v, items, title) : this._head({ icon: v.icon, title, status: v.status });
+    const chevron = rcFold(this, v.shown.length > 0, v.level !== "ok", rcEsc(title));
+    const head = this._illustrated() ? this._hero(v, items, title, chevron) : this._head({ icon: v.icon, title, status: v.status, chevron });
     this._paint(v.level, head + (c.banner !== false ? this._banner(v.alarms) : ""), tiles, `${c.blink === false ? " no-blink" : ""}${this._illustrated() ? " ill" : ""}`);
   }
 
@@ -190,7 +191,7 @@ class SafetyCard extends RcCard {
 
   // The banner: the detectors for the state of the home, the icon (coloured by the status) with the title and the status
   // on the wall at its left. Its `.head` is the navigation target, like the classic header.
-  _hero(v, items, title) {
+  _hero(v, items, title, chevron = "") {
     const c = this._config;
     const nav = c.navigation_path;
     const scene = scSceneState(v, items);
@@ -209,7 +210,7 @@ class SafetyCard extends RcCard {
             <div class="trow"><div class="title">${rcEsc(title)}</div><span class="hpill" title="${rcEsc(v.status)}" aria-label="${rcEsc(v.status)}"><span class="dot"></span><span class="pt">${rcEsc(pill)}</span></span></div>
             ${sub ? `<div class="sub" title="${rcEsc(sub)}">${rcEsc(sub)}</div>` : ""}
           </div>
-        </div>
+        </div>${chevron}
       </div>`;
   }
 

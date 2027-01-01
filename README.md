@@ -162,6 +162,7 @@ type: custom:safety-overview-card
 | `show_title` | boolean | `true` | Show the title (the pill and buttons stay in place) |
 | `navigation_path` | string | | A tap on the header opens this dashboard path |
 | `illustration` | boolean | `true` | Both: the header with the detectors drawn and animated; `false` for the classic header |
+| `animations` | boolean | `true` | Both: the animations and the transitions: `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | `auto` \| `day` \| `night` | `auto` | Both: `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night` |
 | `room_type` | string | `auto` | Both: the room behind the detectors (wall, floor, furniture) — `living`, `bedroom`, `kids`, `kitchen`, `dining`, `bathroom`, `toilets`, `hallway`, `entry`, `office`, `laundry`, `loggia`, `garage`, `nursery`, `teen`, `guest`, `cinema`, `gym`, `games`, `workshop`, `cellar`, `attic`, `veranda`, `terrace`, `garden`, `pool`, or `none` for a neutral room. `auto`: from the name or the icon of the `area`; without an area, or when they tell nothing, a quiet wall |
 | `columns` | number | `2` | Tiles per row (1–4); one per row on a narrow card |
@@ -190,6 +191,7 @@ type: custom:safety-overview-card
 | `zoom` | boolean | `true` | Only the rooms needing a look, with a detail button showing every room; `false`: every room, always |
 | `hide_when_clear` | boolean | `false` | Hide the card when every detector of the home is fine (no alarm, nothing to check); it shows again on its own at the first alarm or maintenance need |
 | `illustration` | boolean | `true` | The detectors drawn and animated in the header, for the state of every detector; `false`: the classic header |
+| `animations` | boolean | `true` | The animations and the transitions: `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | `auto` \| `day` \| `night` | `auto` | Day or night picture, as on the safety card |
 | `room_type` | string | `auto` | The room behind the detectors, as on the safety card; `auto`: a quiet wall |
 | `battery_threshold` | number | `20` | Battery level (%) under which a detector needs a look |

@@ -91,6 +91,7 @@ export default {
     ed_include_helper: "Detectores de otra estancia, o sin estancia",
     ed_exclude_helper: "Detectores que la tarjeta deja fuera",
     other_room: "Otros",
+    ed_animations: "Animaciones",
     ed_illustration: "Ilustración",
     ed_illustration_helper: "Una imagen animada de la habitación en la cabecera, que sigue su estado",
     ed_illustration_theme: "Tema de la ilustración",

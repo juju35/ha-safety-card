@@ -91,6 +91,7 @@ export default {
     ed_include_helper: "Датчики из другой комнаты или без комнаты",
     ed_exclude_helper: "Датчики, которые карточка пропускает",
     other_room: "Прочее",
+    ed_animations: "Анимации",
     ed_illustration: "Иллюстрация",
     ed_illustration_helper: "Анимированное изображение комнаты в заголовке, отражающее её состояние",
     ed_illustration_theme: "Тема иллюстрации",

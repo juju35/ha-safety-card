@@ -91,6 +91,7 @@ export default {
     ed_include_helper: "Czujki z innego pomieszczenia lub bez pomieszczenia",
     ed_exclude_helper: "Czujki pomijane przez kartę",
     other_room: "Inne",
+    ed_animations: "Animacje",
     ed_illustration: "Ilustracja",
     ed_illustration_helper: "Animowany obraz pomieszczenia w nagłówku, zgodny z jego stanem",
     ed_illustration_theme: "Motyw ilustracji",

@@ -91,6 +91,7 @@ export default {
     ed_include_helper: "Detetores de outra divisão, ou sem divisão",
     ed_exclude_helper: "Detetores que o cartão deixa de fora",
     other_room: "Outros",
+    ed_animations: "Animações",
     ed_illustration: "Ilustração",
     ed_illustration_helper: "Uma imagem animada da divisão no cabeçalho, que acompanha o seu estado",
     ed_illustration_theme: "Tema da ilustração",

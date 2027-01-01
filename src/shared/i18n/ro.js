@@ -91,6 +91,7 @@ export default {
     ed_include_helper: "Detectoare din altă cameră sau fără cameră",
     ed_exclude_helper: "Detectoare pe care cardul le omite",
     other_room: "Altele",
+    ed_animations: "Animații",
     ed_illustration: "Ilustrație",
     ed_illustration_helper: "O imagine animată a camerei în antet, care îi urmează starea",
     ed_illustration_theme: "Tema ilustrației",

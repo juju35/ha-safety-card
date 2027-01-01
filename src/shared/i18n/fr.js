@@ -91,6 +91,7 @@ export default {
     ed_include_helper: "Détecteurs d'une autre pièce, ou sans pièce",
     ed_exclude_helper: "Détecteurs que la carte laisse de côté",
     other_room: "Autres",
+    ed_animations: "Animations",
     ed_illustration: "Illustration",
     ed_illustration_helper: "Une image animée de la pièce dans l'en-tête, qui suit son état",
     ed_illustration_theme: "Thème de l'illustration",

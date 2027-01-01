@@ -10,7 +10,7 @@ const SC_OTHER = "_other";
 class SafetyOverviewCard extends rcRoomsPanel(RcCard) {
   static tag = "safety-overview-card";
   static i18n = SC_I18N;
-  static defaults = { zoom: true, hide_when_clear: false, illustration: true, illustration_theme: "auto", room_type: "auto", sort: "state", battery_threshold: 20, exclude_areas: [], exclude: [], rooms: [] };
+  static defaults = { zoom: true, hide_when_clear: false, illustration: true, animations: true, illustration_theme: "auto", room_type: "auto", sort: "state", battery_threshold: 20, exclude_areas: [], exclude: [], rooms: [] };
 
   static getStubConfig() {
     return {};
@@ -219,6 +219,7 @@ class SafetyOverviewCard extends rcRoomsPanel(RcCard) {
       ...(x.id === SC_OTHER ? { entities: x.dets.flatMap((d) => d.ids) } : { area: x.id }),
       exclude: this._config.exclude || [],
       battery_threshold: this._config.battery_threshold,
+      ...(this._config.animations === false ? { animations: false } : {}),
       ...(this._config.language ? { language: this._config.language } : {}),
     });
     el.hass = this._hass;
@@ -276,7 +277,7 @@ const SafetyOverviewCardEditor = rcEditor({
     for (const id of config?.exclude || []) if (!ids.includes(id)) ids.push(id);
     return [
       ...rcOverviewFields(SC_I18N, lang),
-      ...rcBooleans("show_title", "illustration", "zoom", "hide_when_clear"),
+      ...rcBooleans("show_title", "illustration", "animations", "zoom", "hide_when_clear"),
       { name: "illustration_theme", selector: { select: { mode: "dropdown", options: ["auto", "day", "night"].map((value) => ({ value, label: rcT(SC_I18N, lang, `theme_${value}`) })) } } },
       scRoomTypeField(lang),
       { name: "battery_threshold", selector: { number: { min: 5, max: 50, step: 5, mode: "slider", unit_of_measurement: "%" } } },

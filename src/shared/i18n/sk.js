@@ -91,6 +91,7 @@ export default {
     ed_include_helper: "Hlásiče z inej miestnosti alebo bez miestnosti",
     ed_exclude_helper: "Hlásiče, ktoré karta vynecháva",
     other_room: "Ostatné",
+    ed_animations: "Animácie",
     ed_illustration: "Ilustrácia",
     ed_illustration_helper: "Animovaný obrázok miestnosti v hlavičke, ktorý sleduje jej stav",
     ed_illustration_theme: "Téma ilustrácie",

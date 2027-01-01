@@ -91,6 +91,7 @@ export default {
     ed_include_helper: "Melder aus einem anderen Raum oder ohne Raum",
     ed_exclude_helper: "Melder, die die Karte auslässt",
     other_room: "Sonstige",
+    ed_animations: "Animationen",
     ed_illustration: "Illustration",
     ed_illustration_helper: "Ein animiertes Bild des Raums in der Kopfzeile, das seinem Zustand folgt",
     ed_illustration_theme: "Illustrationsthema",

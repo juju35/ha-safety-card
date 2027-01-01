@@ -19,6 +19,7 @@ class SafetyCard extends RcCard {
     blink: true,
     battery_threshold: 20,
     illustration: true,
+    animations: true,
     illustration_theme: "auto",
     room_type: "auto",
     exclude: [],
@@ -363,7 +364,7 @@ const scSchema = (card, booleans) => (lang, hass, config) => [
 const SafetyCardEditor = rcEditor({
   card: SafetyCard,
   helpers: SC_CARD_HELPERS,
-  schema: scSchema(SafetyCard, ["show_title", "illustration", "only_alerts", "hide_when_clear", "banner", "test_button", "blink"]),
+  schema: scSchema(SafetyCard, ["show_title", "illustration", "animations", "only_alerts", "hide_when_clear", "banner", "test_button", "blink"]),
 });
 
 rcRegister(
@@ -436,7 +437,7 @@ class SafetyMiniCard extends rcMini(
 const SafetyMiniCardEditor = rcEditor({
   card: SafetyMiniCard,
   helpers: [...SC_CARD_HELPERS, "zoom"],
-  schema: scSchema(SafetyMiniCard, ["show_title", "illustration", "hide_when_clear", "banner", "test_button", "blink", "zoom"]),
+  schema: scSchema(SafetyMiniCard, ["show_title", "illustration", "animations", "hide_when_clear", "banner", "test_button", "blink", "zoom"]),
 });
 
 rcRegister(

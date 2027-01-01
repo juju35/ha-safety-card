@@ -92,6 +92,7 @@ export default {
     ed_include_helper: "Detektori iz druge prostorije ili bez prostorije",
     ed_exclude_helper: "Detektori koje kartica izostavlja",
     other_room: "Ostalo",
+    ed_animations: "Animacije",
     ed_illustration: "Ilustracija",
     ed_illustration_helper: "Animirana slika prostorije u zaglavlju, koja prati njeno stanje",
     ed_illustration_theme: "Tema ilustracije",

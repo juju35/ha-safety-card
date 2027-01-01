@@ -91,6 +91,7 @@ export default {
     ed_include_helper: "Melders uit een andere ruimte, of zonder ruimte",
     ed_exclude_helper: "Melders die de kaart weglaat",
     other_room: "Overig",
+    ed_animations: "Animaties",
     ed_illustration: "Illustratie",
     ed_illustration_helper: "Een geanimeerde afbeelding van de kamer in de koptekst, die de toestand volgt",
     ed_illustration_theme: "Illustratiethema",

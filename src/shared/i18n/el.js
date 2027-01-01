@@ -91,6 +91,7 @@ export default {
     ed_include_helper: "Ανιχνευτές από άλλο δωμάτιο ή χωρίς δωμάτιο",
     ed_exclude_helper: "Ανιχνευτές που παραλείπει η κάρτα",
     other_room: "Άλλα",
+    ed_animations: "Κινούμενα σχέδια",
     ed_illustration: "Εικονογράφηση",
     ed_illustration_helper: "Μια κινούμενη εικόνα του δωματίου στην κεφαλίδα, που ακολουθεί την κατάστασή του",
     ed_illustration_theme: "Θέμα εικονογράφησης",

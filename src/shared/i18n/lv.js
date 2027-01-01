@@ -91,6 +91,7 @@ export default {
     ed_include_helper: "Detektori no citas telpas vai bez telpas",
     ed_exclude_helper: "Detektori, ko kartīte izlaiž",
     other_room: "Citi",
+    ed_animations: "Animācijas",
     ed_illustration: "Ilustrācija",
     ed_illustration_helper: "Animēts telpas attēls galvenē, kas seko tās stāvoklim",
     ed_illustration_theme: "Ilustrācijas motīvs",

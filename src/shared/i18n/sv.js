@@ -91,6 +91,7 @@ export default {
     ed_include_helper: "Larm från ett annat rum eller utan rum",
     ed_exclude_helper: "Larm som kortet utelämnar",
     other_room: "Övrigt",
+    ed_animations: "Animationer",
     ed_illustration: "Illustration",
     ed_illustration_helper: "En animerad bild av rummet i rubriken, som följer dess tillstånd",
     ed_illustration_theme: "Illustrationstema",

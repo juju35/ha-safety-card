@@ -91,6 +91,7 @@ export default {
     ed_include_helper: "Rilevatori di un'altra stanza, o senza stanza",
     ed_exclude_helper: "Rilevatori che la scheda tralascia",
     other_room: "Altro",
+    ed_animations: "Animazioni",
     ed_illustration: "Illustrazione",
     ed_illustration_helper: "Un'immagine animata della stanza nell'intestazione, che ne segue lo stato",
     ed_illustration_theme: "Tema dell'illustrazione",

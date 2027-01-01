@@ -91,6 +91,7 @@ export default {
     ed_include_helper: "Alarmer fra et andet rum eller uden rum",
     ed_exclude_helper: "Alarmer, som kortet udelader",
     other_room: "Andet",
+    ed_animations: "Animationer",
     ed_illustration: "Illustration",
     ed_illustration_helper: "Et animeret billede af rummet i overskriften, der følger dets tilstand",
     ed_illustration_theme: "Illustrationstema",

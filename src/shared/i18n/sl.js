@@ -91,6 +91,7 @@ export default {
     ed_include_helper: "Javljalniki iz drugega prostora ali brez prostora",
     ed_exclude_helper: "Javljalniki, ki jih kartica izpusti",
     other_room: "Drugo",
+    ed_animations: "Animacije",
     ed_illustration: "Ilustracija",
     ed_illustration_helper: "Animirana slika prostora v glavi, ki sledi njegovemu stanju",
     ed_illustration_theme: "Tema ilustracije",

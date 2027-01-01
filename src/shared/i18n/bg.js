@@ -91,6 +91,7 @@ export default {
     ed_include_helper: "Детектори от друга стая или без стая",
     ed_exclude_helper: "Детектори, които картата пропуска",
     other_room: "Други",
+    ed_animations: "Анимации",
     ed_illustration: "Илюстрация",
     ed_illustration_helper: "Анимирано изображение на стаята в заглавката, което следва състоянието ѝ",
     ed_illustration_theme: "Тема на илюстрацията",

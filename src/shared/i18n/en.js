@@ -91,6 +91,7 @@ export default {
     ed_include_helper: "Detectors from another room, or with no room",
     ed_exclude_helper: "Detectors the card leaves out",
     other_room: "Other",
+    ed_animations: "Animations",
     ed_illustration: "Illustration",
     ed_illustration_helper: "An animated picture of the room in the header, following its state",
     ed_illustration_theme: "Illustration theme",

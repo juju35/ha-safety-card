@@ -91,6 +91,7 @@ export default {
     ed_include_helper: "Érzékelők másik helyiségből vagy helyiség nélkül",
     ed_exclude_helper: "Érzékelők, amelyeket a kártya kihagy",
     other_room: "Egyéb",
+    ed_animations: "Animációk",
     ed_illustration: "Illusztráció",
     ed_illustration_helper: "A szoba animált képe a fejlécben, amely követi az állapotát",
     ed_illustration_theme: "Illusztráció témája",
